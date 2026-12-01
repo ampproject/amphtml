@@ -8,7 +8,12 @@ teaser:
 
 # amp-brid-player
 
-An `amp-brid-player` displays the TargetVideo player (formerly Brid Player) used in the [TargetVideo](https://target-video.com/) video platform. It is also available as `amp-target-video-player`.
+An `amp-brid-player` displays the TargetVideo player (formerly Brid Player) used in the [TargetVideo](https://target-video.com/) video platform.
+
+It is also available as `amp-target-video-player`, which takes the same
+attributes. Both tag names come from the `amp-brid-player` extension, so a page
+that uses `amp-target-video-player` still needs the
+`<script async custom-element="amp-brid-player" ...>` extension script.
 
 The `width` and `height` attributes determine the aspect ratio of the player embedded in responsive layouts.
 
@@ -87,7 +92,11 @@ extended to AMP components.
 
 Additional player configuration can be supplied as a JSON object in a
 `<script type="application/json">` child element. The component forwards it to
-the player iframe.
+the player iframe. For the available options, see TargetVideo's
+[embed options](https://docs.target-video.com/v1.0/docs/embed-options).
+
+Use a single `<script>` child. If there is more than one, or its content is not
+valid JSON, the configuration is ignored and a warning is logged to the console.
 
 ```html
 <amp-brid-player
@@ -130,8 +139,4 @@ Takes the video to fullscreen.
 
 ## Validation
 
-<!-- markdown-link-check-disable -->
-
-See [amp-brid-player rules](https://github.com/ampproject/amphtml/blob/main/extensions/amp-brid-player/validator-amp-brid-player.protoascii) in the AMP validator specification.
-
-<!-- markdown-link-check-enable -->
+See [amp-brid-player rules](validator-amp-brid-player.protoascii) in the AMP validator specification.
