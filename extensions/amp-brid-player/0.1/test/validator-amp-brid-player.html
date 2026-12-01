@@ -95,5 +95,43 @@
       width="480" height="270">
     <script type="application/json">{"debug": 1}</script>
   </amp-target-video-player>
+  <!-- Invalid: JSON config child with the wrong type. -->
+  <amp-brid-player
+      data-partner="264"
+      data-player="4144"
+      data-video="13663"
+      layout="responsive"
+      width="480" height="270">
+    <script type="text/plain">{"debug": 1}</script>
+  </amp-brid-player>
+  <!-- Invalid: HTML comment in the JSON config child. -->
+  <amp-brid-player
+      data-partner="264"
+      data-player="4144"
+      data-video="13663"
+      layout="responsive"
+      width="480" height="270">
+    <script type="application/json">{"title": "<!--"}</script>
+  </amp-brid-player>
+  <!-- Invalid: JSON config child nested inside a div. -->
+  <amp-brid-player
+      data-partner="264"
+      data-player="4144"
+      data-video="13663"
+      layout="responsive"
+      width="480" height="270">
+    <div>
+      <script type="application/json">{"debug": 1}</script>
+    </div>
+  </amp-brid-player>
+  <!-- Invalid: JSON config child with a src attribute. -->
+  <amp-brid-player
+      data-partner="264"
+      data-player="4144"
+      data-video="13663"
+      layout="responsive"
+      width="480" height="270">
+    <script type="application/json" src="https://example.com/config.json"></script>
+  </amp-brid-player>
 </body>
 </html>

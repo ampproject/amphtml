@@ -102,5 +102,51 @@ amp-brid-player/0.1/test/validator-amp-brid-player.html:72:2 The attribute 'dock
 |        width="480" height="270">
 |      <script type="application/json">{"debug": 1}</script>
 |    </amp-target-video-player>
+|    <!-- Invalid: JSON config child with the wrong type. -->
+|    <amp-brid-player
+|        data-partner="264"
+|        data-player="4144"
+|        data-video="13663"
+|        layout="responsive"
+|        width="480" height="270">
+|      <script type="text/plain">{"debug": 1}</script>
+>>     ^~~~~~~~~
+amp-brid-player/0.1/test/validator-amp-brid-player.html:105:4 The parent tag of tag 'amphtml engine script' is 'amp-brid-player', but it can only be 'head'. (see https://amp.dev/documentation/guides-and-tutorials/learn/spec/amphtml/#required-markup)
+|    </amp-brid-player>
+|    <!-- Invalid: HTML comment in the JSON config child. -->
+|    <amp-brid-player
+|        data-partner="264"
+|        data-player="4144"
+|        data-video="13663"
+|        layout="responsive"
+|        width="480" height="270">
+|      <script type="application/json">{"title": "<!--"}</script>
+>>     ^~~~~~~~~
+amp-brid-player/0.1/test/validator-amp-brid-player.html:114:4 The text inside tag 'script' contains 'html comments', which is disallowed. (see https://amp.dev/documentation/components/amp-brid-player/)
+|    </amp-brid-player>
+|    <!-- Invalid: JSON config child nested inside a div. -->
+|    <amp-brid-player
+|        data-partner="264"
+|        data-player="4144"
+|        data-video="13663"
+|        layout="responsive"
+|        width="480" height="270">
+|      <div>
+|        <script type="application/json">{"debug": 1}</script>
+>>       ^~~~~~~~~
+amp-brid-player/0.1/test/validator-amp-brid-player.html:124:6 The parent tag of tag 'amphtml engine script' is 'div', but it can only be 'head'. (see https://amp.dev/documentation/guides-and-tutorials/learn/spec/amphtml/#required-markup)
+|      </div>
+|    </amp-brid-player>
+|    <!-- Invalid: JSON config child with a src attribute. -->
+|    <amp-brid-player
+|        data-partner="264"
+|        data-player="4144"
+|        data-video="13663"
+|        layout="responsive"
+|        width="480" height="270">
+|      <script type="application/json" src="https://example.com/config.json"></script>
+>>     ^~~~~~~~~
+amp-brid-player/0.1/test/validator-amp-brid-player.html:134:4 The attribute 'src' may not appear in tag 'script'. (see https://amp.dev/documentation/components/amp-brid-player/)
+|    </amp-brid-player>
 |  </body>
 |  </html>
