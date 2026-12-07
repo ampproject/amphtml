@@ -35,6 +35,22 @@ const ALLOWED_FONT_REGEX = new RegExp(
     'https://use\\.typekit\\.net/[\\w\\p{L}\\p{N}_]+\\.css'
 );
 
+// `http-equiv` pragma directives allowed by the AMP4ADS validator. See the
+// "meta http-equiv=*" tag specs in validator/validator-main.protoascii.
+// Notably absent is `refresh`, which navigates the frame as soon as the
+// element is inserted into the document.
+const ALLOWED_HTTP_EQUIV = map({
+  'content-language': true,
+  'content-script-type': true,
+  'content-style-type': true,
+  'content-type': true,
+  'imagetoolbar': true,
+  'origin-trial': true,
+  'pics-label': true,
+  'resource-type': true,
+  'x-ua-compatible': true,
+});
+
 // If editing please also change:
 // extensions/amp-a4a/amp-a4a-format.md#allowed-amp-extensions-and-builtins
 const EXTENSION_ALLOWLIST = map({
@@ -120,8 +136,10 @@ export function processHead(win, adElement, head) {
       case 'LINK':
         handleLink(fonts, images, element);
         break;
-      // Allow these without validation.
       case 'META':
+        handleMeta(element);
+        break;
+      // Allow these without validation.
       case 'TITLE':
         break;
       default:
@@ -215,4 +233,36 @@ function handleStyle(style) {
     return;
   }
   removeElement(style);
+}
+
+/**
+ * Remove <meta> elements carrying an `http-equiv` pragma that the AMP4ADS
+ * validator does not allow. Browsers act on pragmas such as `refresh` the
+ * moment the element is inserted into a live document, so one that reaches
+ * the friendly frame would navigate it to arbitrary content while it keeps
+ * the frame's sandbox allowances.
+ * @param {!Element} meta
+ */
+function handleMeta(meta) {
+  if (!meta.hasAttribute('http-equiv')) {
+    return;
+  }
+  const pragma = meta.getAttribute('http-equiv').trim().toLowerCase();
+  if (ALLOWED_HTTP_EQUIV[pragma]) {
+    return;
+  }
+  removeElement(meta);
+}
+
+/**
+ * Applies the same <meta> rules as `processHead` to the subtree under `root`.
+ * The parser accepts <meta> in <body> and pragmas apply there as well, so the
+ * creative body must be filtered before it is transferred into the frame.
+ * @param {!Element} root
+ */
+export function removeDisallowedMeta(root) {
+  const metas = root.querySelectorAll('meta[http-equiv]');
+  for (let i = 0; i < metas.length; i++) {
+    handleMeta(metas[i]);
+  }
 }
