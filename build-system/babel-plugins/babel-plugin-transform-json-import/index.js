@@ -86,7 +86,9 @@ module.exports = function (babel) {
     visitor: {
       ImportDeclaration(path) {
         const {filename} = this.file.opts;
-        const {assertions, source, specifiers} = path.node;
+        const {source, specifiers} = path.node;
+        // Babel >=7.26 parses import attributes into `attributes`; older into `assertions`.
+        const assertions = path.node.attributes || path.node.assertions;
         if (!assertions || assertions.length === 0) {
           return;
         }

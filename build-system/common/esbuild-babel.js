@@ -220,8 +220,10 @@ function replaceOutputFile(outputFiles, original, text) {
 const CJS_TRANSFORMS = new Set([
   'transform-modules-commonjs',
   'proposal-dynamic-import',
+  'transform-dynamic-import',
   'syntax-dynamic-import',
   'proposal-export-namespace-from',
+  'transform-export-namespace-from',
   'syntax-export-namespace-from',
 ]);
 
