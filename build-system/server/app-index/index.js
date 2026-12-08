@@ -47,7 +47,7 @@ async function serveIndex({url}, res, next) {
  * @param {*} app require('express')
  */
 function installExpressMiddleware(app) {
-  app.get(['/', '/*'], serveIndex);
+  app.get(['/', '/*splat'], serveIndex);
 }
 
 module.exports = {
