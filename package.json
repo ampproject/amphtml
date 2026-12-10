@@ -93,7 +93,7 @@
     "commander": "11.1.0",
     "connect-header": "0.0.5",
     "css-imports": "0.3.1",
-    "css-what": "6.1.0",
+    "css-what": "8.1.0",
     "cssnano": "6.1.2",
     "dedent": "1.5.3",
     "del": "6.1.1",
