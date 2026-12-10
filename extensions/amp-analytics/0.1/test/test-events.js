@@ -2376,13 +2376,19 @@ describes.realWin('Events', {amp: 1}, (env) => {
           handlerSpy();
         };
         env.sandbox.stub(tracker, 'supportsPageHide_').returns(false);
+        const addEventListenerSpy = env.sandbox.spy(win, 'addEventListener');
 
         tracker.add(tracker.root, 'visible', config, handler);
 
         // Ensure unload event is dispatched after visibiltyModel is ready
         yield macroTask();
         expect(handlerSpy).to.not.be.called;
-        win.dispatchEvent(new Event('unload'));
+        // Chrome 158+ blocks unload listeners by default via Permissions-Policy.
+        const unloadCall = addEventListenerSpy
+          .getCalls()
+          .find((call) => call.args[0] === 'unload');
+        expect(unloadCall).to.exist;
+        unloadCall.args[1](new Event('unload'));
 
         return deferred.promise.then((event) => {
           expect(event.type).to.equal('visible');
@@ -2421,10 +2427,12 @@ describes.realWin('Events', {amp: 1}, (env) => {
           handlerSpy();
         };
         env.sandbox.stub(tracker, 'supportsPageHide_').returns(true);
+        const addEventListenerSpy = env.sandbox.spy(win, 'addEventListener');
 
         tracker.add(tracker.root, 'visible', config, handler);
 
         yield macroTask();
+        expect(addEventListenerSpy).to.not.be.calledWith('unload');
         expect(handlerSpy).to.not.be.called;
         win.dispatchEvent(new Event('unload'));
         // Should not be triggered

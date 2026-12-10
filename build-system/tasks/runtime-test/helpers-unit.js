@@ -100,7 +100,7 @@ function resolveImportAliases(jsFile, file) {
  */
 function getImports(jsFile) {
   const jsFileContents = fs.readFileSync(jsFile, 'utf8');
-  const parsePlugins = ['importAssertions'];
+  const parsePlugins = ['importAssertions', 'importAttributes'];
   const {imports} = listImportsExports.parse(jsFileContents, parsePlugins);
   const files = [];
   imports.forEach(function (file) {

@@ -4,7 +4,7 @@ orbs:
   browser-tools: circleci/browser-tools@2.4.3
   codecov: codecov/codecov@6.1.0
   macos: circleci/macos@3.0.0
-  node: circleci/node@7.2.1
+  node: circleci/node@7.3.0
 
 push_and_pr_builds: &push_and_pr_builds
   filters:

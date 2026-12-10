@@ -4,7 +4,6 @@ const esbuild = require('esbuild');
 /** @type {object} */
 const experimentDefinesJson = require('../global-configs/experiments-const.json');
 const fs = require('fs-extra');
-const open = require('open');
 const path = require('path');
 const terser = require('terser');
 const wrappers = require('../compile/compile-wrappers');
@@ -12,6 +11,7 @@ const {
   VERSION: internalRuntimeVersion,
 } = require('../compile/internal-version');
 const {cyan, green, red} = require('kleur/colors');
+const {default: open} = require('open');
 const {getAmpConfigForFile} = require('./prepend-global');
 const {getEsbuildBabelPlugin} = require('../common/esbuild-babel');
 const {includeSourcesContent, massageSourcemaps} = require('./sourcemaps');

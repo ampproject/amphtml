@@ -17,7 +17,7 @@ import {afterRenderPromise, macroTask} from '#testing/helpers';
 import {installFriendlyIframeEmbed} from '../../../../src/friendly-iframe-embed';
 import {registerServiceBuilder} from '../../../../src/service-helpers';
 import {AmpAudio} from '../../../amp-audio/0.1/amp-audio';
-import LocalizedStringsEn from '../_locales/en.json' assert {type: 'json'}; // lgtm[js/syntax-error]
+import LocalizedStringsEn from '../_locales/en.json' with {type: 'json'}; // lgtm[js/syntax-error]
 import {AmpStoryPage, PageState, Selectors} from '../amp-story-page';
 import {Action, AmpStoryStoreService} from '../amp-story-store-service';
 import {MediaType_Enum} from '../media-pool';
