@@ -72,11 +72,15 @@ module.exports = function (babel) {
           if (!isModule(path)) {
             throw new Error();
           }
-          const loose = true;
-          const noInterop = true;
+          const constantReexports = true;
           const {headers, meta} = rewriteModuleStatementsAndPrepareHeader(
             path,
-            {loose, noInterop}
+            {
+              constantReexports,
+              enumerableModuleMeta: true,
+              filename: state.filename,
+              importInterop: 'none',
+            }
           );
 
           const filename = relative(process.cwd(), state.filename);
@@ -94,7 +98,7 @@ module.exports = function (babel) {
             );
             callbackArgs.push(t.identifier(metadata.name));
             headers.push(
-              ...buildNamespaceInitStatements(meta, metadata, loose)
+              ...buildNamespaceInitStatements(meta, metadata, constantReexports)
             );
           }
           if (importNames.length < 1) {

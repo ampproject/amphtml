@@ -6,7 +6,7 @@ const validate0 = `
 const _schema = '',
   _schema2 = 'generated value should be _schema3';
 
-import validate from './name-collision.schema.json' assert {type: 'json-schema'};
+import validate from './name-collision.schema.json' with {type: 'json-schema'};
 
 validate(`
   "validate" is ajvCompile's default output name.

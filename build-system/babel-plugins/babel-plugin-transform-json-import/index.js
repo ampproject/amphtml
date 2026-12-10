@@ -9,7 +9,7 @@ const {readJson} = require('../../json-locales');
  *
  * Input:
  * ```
- * import key from './options.json' assert { type: 'json' };
+ * import key from './options.json' with { type: 'json' };
  * ```
  *
  * Output:
@@ -57,7 +57,10 @@ module.exports = function (babel) {
         ast: true,
       });
 
-      path.insertBefore(result?.ast?.program.body || []);
+      const body = result?.ast?.program.body;
+      if (body?.length) {
+        path.insertBefore(/** @type {*} */ (body));
+      }
 
       const defaultSchemaName = basename(
         basename(jsonPath, '.json'),
@@ -67,7 +70,7 @@ module.exports = function (babel) {
       // itself for errors. We wrap it to instead return an array of errors,
       // which is empty when the input is valid.
       return template.expression.ast`
-        (data, schemaName = ${JSON.stringify(defaultSchemaName)}) =>
+        (data, schemaName = ${t.stringLiteral(defaultSchemaName)}) =>
           ${name}(data, schemaName) ? [] : ${name}.errors
       `;
     },
@@ -75,20 +78,14 @@ module.exports = function (babel) {
 
   const supportedAssertionsMessage = () =>
     Object.keys(typeAssertions)
-      .map((type) => `assert {"type": "${type}"}`)
+      .map((type) => `with {"type": "${type}"}`)
       .join(', ');
 
   return {
-    manipulateOptions(_opts, parserOpts) {
-      parserOpts.plugins.push('importAssertions');
-    },
-
     visitor: {
       ImportDeclaration(path) {
         const {filename} = this.file.opts;
-        const {source, specifiers} = path.node;
-        // Babel >=7.26 parses import attributes into `attributes`; older into `assertions`.
-        const assertions = path.node.attributes || path.node.assertions;
+        const {attributes: assertions, source, specifiers} = path.node;
         if (!assertions || assertions.length === 0) {
           return;
         }
