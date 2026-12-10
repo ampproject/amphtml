@@ -210,11 +210,23 @@ module.exports = {
         return match[0] + match[match.length - 1];
       });
 
-      // This regex actually verifies there is no whitespace (implicit child
-      // semantics) or `>` chars (direct child semantics). The one exception is
-      // for `,` multi-selectors, which can have whitespace.
-      const noChildSemantics = /^(\s*,\s*|(?!\s|>).)*$/.test(selector);
-      return !noChildSemantics;
+      // Verify there is no whitespace (implicit child semantics) or `>` chars
+      // (direct child semantics). The one exception is for `,` multi-selectors,
+      // which can have whitespace adjacent to `,`.
+      if (selector.includes('>')) {
+        return true;
+      }
+      const parts = selector.split(',');
+      return parts.some((part, i) => {
+        let trimmed = part;
+        if (i > 0) {
+          trimmed = trimmed.trimStart();
+        }
+        if (i < parts.length - 1) {
+          trimmed = trimmed.trimEnd();
+        }
+        return /\s/.test(trimmed);
+      });
     }
 
     return {
