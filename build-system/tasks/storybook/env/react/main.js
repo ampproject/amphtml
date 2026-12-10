@@ -8,11 +8,7 @@ module.exports = {
   // under component paths. This is because only components have React build
   // output, but directories in src/ outside src/bento/components/ do not.
   stories: [`${rootDir}/extensions/**/*.*/storybook/!(*.amp).js`],
-  addons: [
-    '@storybook/addon-a11y',
-    '@storybook/addon-viewport/register',
-    '@storybook/addon-controls/register',
-  ],
+  addons: ['@storybook/addon-a11y'],
   webpackFinal: (config) => {
     // Disable entry point size warnings.
     config.performance.hints = false;
