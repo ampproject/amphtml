@@ -139,7 +139,7 @@ function resolve(source, file, opts = {}) {
   const target = mapped || cleanSource;
   const extensions = pluginOpts.extensions || ['.js', '.jsx', '.ts', '.tsx'];
 
-  if (target.startsWith('.') || path.isAbsolute(target)) {
+  if (/^\.\.?(\/|$)/.test(target) || path.isAbsolute(target)) {
     const base = path.resolve(path.dirname(file), target);
     const candidates = [
       base,

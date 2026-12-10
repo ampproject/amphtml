@@ -41,7 +41,11 @@ function getTestConfig() {
   ];
   const presetTypescript = [
     '@babel/preset-typescript',
-    {jsxPragma: 'Preact', jsxPragmaFrag: 'Preact.Fragment'},
+    {
+      jsxPragma: 'Preact',
+      jsxPragmaFrag: 'Preact.Fragment',
+      onlyRemoveTypeImports: false,
+    },
   ];
   const replacePlugin = getReplacePlugin();
   const replaceGlobalsPlugin = getReplaceGlobalsPlugin();
