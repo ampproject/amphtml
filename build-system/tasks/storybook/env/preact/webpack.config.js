@@ -41,16 +41,15 @@ module.exports = ({config}) => {
             [
               '@babel/preset-env',
               {
-                bugfixes: true,
                 targets: {'browsers': ['Last 2 versions']},
               },
             ],
             [
               '@babel/preset-react',
               {
+                runtime: 'classic',
                 pragma: 'Preact.createElement',
                 pragmaFrag: 'Preact.Fragment',
-                useSpread: true,
               },
             ],
           ],

@@ -3,5 +3,5 @@
     "../../../.."
   ],
   "sourceType": "module",
-  "throws": "too many import assertions, we only support `assert {\"type\": \"json\"}, assert {\"type\": \"json-schema\"}`"
+  "throws": "too many import assertions, we only support `with {\"type\": \"json\"}, with {\"type\": \"json-schema\"}`"
 }

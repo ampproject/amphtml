@@ -26,17 +26,15 @@ function getTestConfig() {
   const reactJsxPlugin = [
     '@babel/plugin-transform-react-jsx',
     {
+      runtime: 'classic',
       pragma: 'Preact.createElement',
       pragmaFrag: 'Preact.Fragment',
-      useSpread: true,
     },
   ];
   const presetEnv = [
     '@babel/preset-env',
     {
-      bugfixes: true,
       modules: 'commonjs',
-      loose: true,
       targets: {'browsers': ['Last 2 versions']},
       shippedProposals: true,
     },

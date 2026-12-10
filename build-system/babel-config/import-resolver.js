@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const {createRequire, isBuiltin} = require('module');
 const path = require('path');
 const moduleResolver = require('babel-plugin-module-resolver');
 
@@ -119,9 +120,56 @@ function resolvePath(filepath, buildFor = 'preact') {
   );
 }
 
+/**
+ * ESLint `eslint-plugin-import` v2 resolver using `babel-plugin-module-resolver`
+ * without depending on Babel 7's removed `OptionManager`.
+ *
+ * @param {string} source
+ * @param {string} file
+ * @param {!Object=} opts
+ * @return {{found: boolean, path?: ?string}}
+ */
+function resolve(source, file, opts = {}) {
+  if (isBuiltin(source)) {
+    return {found: true, path: null};
+  }
+  const cleanSource = source.split('?')[0];
+  const pluginOpts = {cwd: process.cwd(), ...opts};
+  const mapped = moduleResolver.resolvePath(cleanSource, file, pluginOpts);
+  const target = mapped || cleanSource;
+  const extensions = pluginOpts.extensions || ['.js', '.jsx', '.ts', '.tsx'];
+
+  if (target.startsWith('.') || path.isAbsolute(target)) {
+    const base = path.resolve(path.dirname(file), target);
+    const candidates = [
+      base,
+      ...extensions.map((ext) => base + ext),
+      ...extensions.map((ext) => path.join(base, `index${ext}`)),
+    ];
+    for (const candidate of candidates) {
+      try {
+        if (fs.statSync(candidate).isFile()) {
+          return {found: true, path: candidate};
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+    return {found: false};
+  }
+
+  try {
+    return {found: true, path: createRequire(file).resolve(target)};
+  } catch {
+    return {found: false};
+  }
+}
+
 module.exports = {
   getImportResolver,
   getImportResolverPlugin,
   getRelativeAliasMap,
+  interfaceVersion: 2,
+  resolve,
   resolvePath,
 };

@@ -17,18 +17,16 @@ function getUnminifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
   const reactJsxPlugin = [
     '@babel/plugin-transform-react-jsx',
     {
+      runtime: 'classic',
       pragma: 'Preact.createElement',
       pragmaFrag: 'Preact.Fragment',
-      useSpread: true,
     },
   ];
 
   const presetEnv = [
     '@babel/preset-env',
     {
-      bugfixes: true,
       modules: false,
-      loose: true,
       targets: isEsmBuild ? {esmodules: true} : {browsers: ['Last 2 versions']},
       shippedProposals: true,
       exclude: isEsmBuild ? ['@babel/plugin-transform-for-of'] : [],

@@ -1,14 +1,14 @@
 'use strict';
 
+const {spawnSync} = require('child_process');
 const jest = require('@jest/core');
 const {isCiBuild} = require('../common/ci');
 
 /**
- * Entry point for `amp babel-plugin-tests`. Runs the jest-based tests for
- * AMP's custom babel plugins.
+ * Runs the jest-based tests for AMP's custom babel plugins in the current process.
  * @return {Promise<void>}
  */
-async function babelPluginTests() {
+async function runJest() {
   const projects = ['./build-system/babel-plugins'];
   const options = {
     automock: false,
@@ -35,6 +35,33 @@ async function babelPluginTests() {
   if (!aggregatedResults.results.success) {
     throw new Error('See the logs above for details.');
   }
+}
+
+/**
+ * Entry point for `amp babel-plugin-tests`. Spawns Node with
+ * `--experimental-vm-modules` so Jest can load Babel 8's ESM packages via
+ * `require(esm)`.
+ * @return {Promise<void>}
+ */
+async function babelPluginTests() {
+  if (!process.execArgv.includes('--experimental-vm-modules')) {
+    const {status} = spawnSync(
+      process.execPath,
+      ['--experimental-vm-modules', __filename],
+      {stdio: 'inherit'}
+    );
+    if (status !== 0) {
+      throw new Error('See the logs above for details.');
+    }
+    return;
+  }
+  await runJest();
+}
+
+if (require.main === module) {
+  runJest().catch(() => {
+    process.exitCode = 1;
+  });
 }
 
 module.exports = {
