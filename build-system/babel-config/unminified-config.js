@@ -34,7 +34,11 @@ function getUnminifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
   ];
   const presetTypescript = [
     '@babel/preset-typescript',
-    {jsxPragma: 'Preact', jsxPragmaFrag: 'Preact.Fragment'},
+    {
+      jsxPragma: 'Preact',
+      jsxPragmaFrag: 'Preact.Fragment',
+      onlyRemoveTypeImports: false,
+    },
   ];
   const replacePlugin = getReplacePlugin(opt_replacePluginOverrides);
   const unminifiedPlugins = [
