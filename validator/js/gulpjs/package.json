@@ -19,7 +19,7 @@
   "dependencies": {
     "amphtml-validator": "1.0.38",
     "kleur": "4.1.5",
-    "through2": "4.0.2"
+    "through2": "5.0.13"
   },
   "devDependencies": {
     "gulp": "5.0.1",
