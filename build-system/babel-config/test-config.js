@@ -72,7 +72,9 @@ function getTestConfig() {
     presets: testPresets,
     sourceMaps: 'inline',
     assumptions: {
+      constantReexports: true,
       constantSuper: true,
+      enumerableModuleMeta: true,
       noClassCalls: true,
       setClassMethods: true,
       setPublicClassFields: true,
