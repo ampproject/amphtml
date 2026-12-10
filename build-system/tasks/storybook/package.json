@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "description": "amp storybook task",
   "devDependencies": {
-    "@babel/core": "7.29.17",
-    "@babel/preset-react": "7.29.17",
-    "@storybook/addon-a11y": "10.6.10",
+    "@babel/core": "8.1.5",
+    "@babel/preset-react": "8.1.5",
+    "@storybook/addon-a11y": "11.0.4",
     "@storybook/addon-controls": "9.0.8",
     "@storybook/addon-viewport": "9.0.8",
     "babel-loader": "10.1.1",
