@@ -34,7 +34,7 @@ import {canSetCookie, getCookie} from 'src/cookies';
 
 import {A4AVariableSource} from './a4a-variable-source';
 import {getExtensionsFromMetadata} from './amp-ad-utils';
-import {processHead} from './head-validation';
+import {processHead, removeDisallowedMeta} from './head-validation';
 import {createSecureDocSkeleton, createSecureFrame} from './secure-frame';
 import {SignatureVerifier, VerificationStatus} from './signature-verifier';
 import {whenWithinViewport} from './within-viewport';
@@ -363,7 +363,7 @@ export class AmpA4A extends AMP.BaseElement {
 
     /**
      * Transfers elements from the detached body to the given body element.
-     * @private {?function(!Element)}
+     * @private {?function(!Element, function(!Element)=)}
      */
     this.transferDomBody_ = null;
 
@@ -1854,14 +1854,16 @@ export class AmpA4A extends AMP.BaseElement {
     // If srcdoc is not supported, streaming is also not supported so we
     // can go ahead and write the ad content body.
     if (!isSrcdocSupported()) {
-      body = head.ownerDocument.body./*OK */ outerHTML;
+      const detachedBody = head.ownerDocument.body;
+      removeDisallowedMeta(detachedBody);
+      body = detachedBody./*OK */ outerHTML;
       transferComplete.resolve();
     } else {
       // Once skeleton doc has be written to srcdoc we start transferring
       // body chunks.
       listenOnce(this.iframe, 'load', () => {
         const fieBody = this.iframe.contentDocument.body;
-        this.transferDomBody_(devAssert(fieBody)).then(
+        this.transferDomBody_(devAssert(fieBody), removeDisallowedMeta).then(
           transferComplete.resolve
         );
       });
