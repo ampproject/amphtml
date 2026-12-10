@@ -7,7 +7,7 @@
     "@babel/register": "7.29.17",
     "@types/selenium-webdriver": "4.35.7",
     "babel-regenerator-runtime": "6.5.0",
-    "chromedriver": "158.0.2",
+    "chromedriver": "159.0.0",
     "geckodriver": "8.0.0",
     "selenium-webdriver": "4.54.0"
   }
