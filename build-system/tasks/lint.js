@@ -1,6 +1,7 @@
 'use strict';
 
 const argv = require('minimist')(process.argv.slice(2));
+const eslintConfig = require('../../eslint.config');
 const fs = require('fs');
 const {
   log,
@@ -16,7 +17,11 @@ const {lintGlobs} = require('../test-configs/config');
 /** @type {ESLint.Options} */
 const options = {
   fix: argv.fix,
-  reportUnusedDisableDirectives: 'error',
+  overrideConfig: {
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+  },
 };
 
 /**
@@ -34,7 +39,10 @@ async function runLinter(filesToLint) {
   const fixedFiles = {};
   for (const file of filesToLint) {
     const text = fs.readFileSync(file, 'utf-8');
-    const lintResult = await eslint.lintText(text, {filePath: file});
+    const lintResult = await eslint.lintText(text, {
+      filePath: file,
+      warnIgnored: false,
+    });
     const result = lintResult[0];
     if (!result) {
       continue; // File was ignored
@@ -116,13 +124,14 @@ function summarizeResults(results, fixedFiles) {
 
 /**
  * Checks files for formatting (and optionally fixes them) with Eslint.
- * Explicitly makes sure the API doesn't check files in `.eslintignore`.
  * When local changes are linted (e.g. during CI), we also check if the list of
  * forbidden terms needs to be updated.
  * @return {Promise<void>}
  */
 async function lint() {
-  const filesToCheck = getFilesToCheck(lintGlobs, {}, '.eslintignore');
+  const filesToCheck = getFilesToCheck(lintGlobs, {
+    ignore: eslintConfig[0].ignores,
+  });
   if (filesToCheck.length == 0) {
     return;
   }

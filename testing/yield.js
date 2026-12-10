@@ -5,7 +5,7 @@
  * Check test-yield.js for how-to.
  */
 export function installYieldIt(realIt) {
-  it = enableYield.bind(null, realIt); // eslint-disable-line no-native-reassign
+  it = enableYield.bind(null, realIt); // eslint-disable-line no-global-assign
   it./*OK*/ only = enableYield.bind(null, realIt.only);
   it.skip = realIt.skip;
 }

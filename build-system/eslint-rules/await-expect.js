@@ -9,39 +9,41 @@
  *   await expect(actual).to.equal(expected);
  * @return {!Object}
  */
-module.exports = function (context) {
-  return {
-    CallExpression(node) {
-      const filename = context.getFilename();
-      if (!/test-e2e|\/test\/e2e\//.test(filename)) {
-        return;
-      }
+module.exports = {
+  create(context) {
+    return {
+      CallExpression(node) {
+        const {filename} = context;
+        if (!/test-e2e|\/test\/e2e\//.test(filename)) {
+          return;
+        }
 
-      const {callee} = node;
-      if (callee.type !== 'Identifier') {
-        return;
-      }
+        const {callee} = node;
+        if (callee.type !== 'Identifier') {
+          return;
+        }
 
-      if (callee.name !== 'expect') {
-        return;
-      }
+        if (callee.name !== 'expect') {
+          return;
+        }
 
-      const comments = context.getCommentsBefore(callee);
-      const ok = comments.some((comment) => comment.value === 'OK');
-      if (ok) {
-        return;
-      }
+        const comments = context.sourceCode.getCommentsBefore(callee);
+        const ok = comments.some((comment) => comment.value === 'OK');
+        if (ok) {
+          return;
+        }
 
-      if (hasAwaitParent(node)) {
-        return;
-      }
+        if (hasAwaitParent(node)) {
+          return;
+        }
 
-      context.report({
-        node,
-        message: '`expect` in end-to-end tests must use `await`.',
-      });
-    },
-  };
+        context.report({
+          node,
+          message: '`expect` in end-to-end tests must use `await`.',
+        });
+      },
+    };
+  },
 };
 
 /**

@@ -158,7 +158,7 @@ describes.repeated(
         template.compileCallback();
         allowConsoleError(() => {
           const result = template.render({
-            value: /*eslint no-script-url: 0*/ 'javascript:alert();',
+            value: 'javascript:alert();',
           });
           expect(result.innerHTML).to.equal(
             'value = <a data-="" style="color:red;" target="_top">abc</a>'
@@ -188,7 +188,7 @@ describes.repeated(
         allowConsoleError(() => {
           const result = template.render({
             value: 'myid',
-            invalidValue: /*eslint no-script-url: 0*/ 'javascript:alert();',
+            invalidValue: 'javascript:alert();',
           });
           expect(result.innerHTML).to.equal(
             'value = <a data-my-id="myid">abc</a>'
@@ -208,7 +208,7 @@ describes.repeated(
         allowConsoleError(() => {
           const result = template.render({
             value: 'myid',
-            invalidValue: /*eslint no-script-url: 0*/ 'javascript:alert();',
+            invalidValue: 'javascript:alert();',
           });
           expect(result.innerHTML).to.equal(
             'value = <input value="myid" type="text">'

@@ -26,7 +26,7 @@ module.exports = {
      * @return {boolean}
      */
     function shouldIgnoreFile() {
-      return /\b(test|examples)\b/.test(context.getFilename());
+      return /\b(test|examples)\b/.test(context.filename);
     }
 
     const checkers = {
@@ -41,7 +41,7 @@ module.exports = {
      * @return {Function(): void|void}
      */
     function checkerForAnnotation(node) {
-      const comments = context.getCommentsBefore(node);
+      const comments = context.sourceCode.getCommentsBefore(node);
 
       for (let i = 0; i < comments.length; i++) {
         const comment = comments[i].value;
@@ -73,7 +73,7 @@ module.exports = {
         return;
       }
 
-      const sourceCode = context.getSourceCode();
+      const {sourceCode} = context;
       const {text} = sourceCode;
 
       let index = -1;

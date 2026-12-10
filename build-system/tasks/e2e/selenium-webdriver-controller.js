@@ -660,7 +660,7 @@ class SeleniumWebDriverController {
     return this.switchToShadowInternal_(handle, getter);
   }
 
-  /**.
+  /**
    * @param {!ElementHandle<!WebElement>} handle
    * @param {function(): any} getter
    * @return {!Promise<void>}

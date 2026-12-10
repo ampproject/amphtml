@@ -40,7 +40,7 @@ module.exports = {
     return {
       [selector]: function (node) {
         // Don't evaluate or transform log.js
-        if (context.getFilename().endsWith(definitionFile)) {
+        if (context.filename.endsWith(definitionFile)) {
           return;
         }
 

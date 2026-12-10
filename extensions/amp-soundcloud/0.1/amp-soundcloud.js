@@ -54,7 +54,7 @@ class AmpSoundcloud extends AMP.BaseElement {
     setIsMediaComponent(this.element);
   }
 
-  /**@override*/
+  /** @override */
   layoutCallback() {
     const height = this.element.getAttribute('height');
     const color = this.element.getAttribute('data-color');
@@ -104,7 +104,7 @@ class AmpSoundcloud extends AMP.BaseElement {
     return this.loadPromise(iframe);
   }
 
-  /**@override*/
+  /** @override */
   unlayoutCallback() {
     const iframe = this.iframe_;
     if (iframe) {

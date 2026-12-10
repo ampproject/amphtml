@@ -278,7 +278,7 @@ export class AmpStoryInteractiveSlider extends AmpStoryInteractive {
     this.handleOptionSelection_(Math.round(this.inputEl_.value));
   }
 
-  /**@override */
+  /** @override */
   getNumberOfOptions() {
     return 101;
   }

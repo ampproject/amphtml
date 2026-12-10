@@ -35,7 +35,7 @@ module.exports = {
      * @param {Node} node
      */
     function* removeFromArray(fixer, node) {
-      const {text} = context.getSourceCode();
+      const {text} = context.sourceCode;
       let [start] = node.range;
       const [, end] = node.range;
       while (/\s/.test(text[start - 1])) {
@@ -43,13 +43,13 @@ module.exports = {
       }
       yield fixer.removeRange([start, end]);
 
-      const after = context.getTokenAfter(node);
+      const after = context.sourceCode.getTokenAfter(node);
       if (after.type === 'Punctuator' && after.value === ',') {
         node = after;
         yield fixer.remove(after);
       }
 
-      const [nextComment] = context.getCommentsAfter(node);
+      const [nextComment] = context.sourceCode.getCommentsAfter(node);
       if (nextComment) {
         const [nextCommentStart] = nextComment.range;
         if (text.substr(end, nextCommentStart - end).indexOf('\n') < 0) {

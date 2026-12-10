@@ -1,12 +1,9 @@
-/* eslint-disable require-jsdoc */
-
 import {loadScript, validateData} from '#3p/3p';
 
 /**
  * @param {!Window} global
  * @param {!Object} data
  */
-
 export function speakol(global, data) {
   validateData(data, ['widgetid']);
 

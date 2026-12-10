@@ -13,13 +13,15 @@
 // ```
 // const [...rest] = [1, 2, 3];
 // ```
-module.exports = function (context) {
-  return {
-    'ArrayPattern > RestElement': function (node) {
-      context.report({
-        node,
-        message: 'Collecting elements using a rest element is not allowed.',
-      });
-    },
-  };
+module.exports = {
+  create(context) {
+    return {
+      'ArrayPattern > RestElement': function (node) {
+        context.report({
+          node,
+          message: 'Collecting elements using a rest element is not allowed.',
+        });
+      },
+    };
+  },
 };

@@ -165,10 +165,7 @@ describes.sandboxed('MediaSessionAPI Helper Functions', {}, (env) => {
     const fakeMetaData = {
       'artist': '',
       'album': '',
-      'artwork': [
-        /*eslint no-script-url: 0*/
-        'javascript://alert(1)',
-      ],
+      'artwork': ['javascript://alert(1)'],
       'title': '',
     };
     return allowConsoleError(() => {

@@ -11,7 +11,7 @@ module.exports = {
 
     return {
       [`${oror} > ${andand}`](node) {
-        const sourceCode = context.getSourceCode();
+        const {sourceCode} = context;
         const before = sourceCode.getTokenBefore(node);
         const after = sourceCode.getTokenAfter(node);
         if (before && before.value === '(' && after && after.value === ')') {

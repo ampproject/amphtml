@@ -162,9 +162,7 @@ describes.sandboxed('BindEvaluator', {}, (env) => {
       },
     ]);
     let {errors, results} = evaluator.evaluateBindings({});
-    expect(results[string]).to.equal(
-      /* eslint no-script-url: 0 */ 'javascript:alert(1)'
-    );
+    expect(results[string]).to.equal('javascript:alert(1)');
     expect(errors[string]).to.be.undefined;
 
     // An expression used in a single invalid binding should be removed.
