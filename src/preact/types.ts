@@ -1,5 +1,4 @@
-import type {ComponentChildren, FunctionalComponent} from 'preact';
-import {JSXInternal} from 'preact/src/jsx';
+import type {ComponentChildren, FunctionalComponent, JSX} from 'preact';
 
 export type {
   Component,
@@ -16,11 +15,10 @@ export type {
 
 export type FC<P = {}> = FunctionalComponent<P>;
 
-export type EventHandler<E extends JSXInternal.TargetedEvent> =
-  JSXInternal.EventHandler<E>;
+export type EventHandler<E extends JSX.TargetedEvent> = JSX.EventHandler<E>;
 export type HTMLAttributes<RefType extends EventTarget = EventTarget> =
-  JSXInternal.HTMLAttributes<RefType>;
-export type IntrinsicElements = JSXInternal.IntrinsicElements;
+  JSX.HTMLAttributes<RefType>;
+export type IntrinsicElements = JSX.IntrinsicElements;
 export type PropsWithChildren<TProps = {}> = TProps & {
   children?: ComponentChildren;
 };

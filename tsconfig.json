@@ -2,7 +2,6 @@
   "extends": "./tsconfig.base.json",
 
   "compilerOptions": {
-    "baseUrl": ".",
     "outDir": "dist",
     "checkJs": false,
     "jsx": "react-jsx",

@@ -10,7 +10,7 @@ async function buildCompiler() {
   const startTime = Date.now();
 
   await esbuild.build({
-    entryPoints: ['src/compiler/index.js'],
+    entryPoints: ['src/compiler/index.ts'],
     // Use root-level tsconfig which has path configuration.
     tsconfig: 'tsconfig.json',
     outfile: 'dist/compiler.js',
