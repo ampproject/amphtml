@@ -107,7 +107,7 @@ function create(context) {
     const invalids = /<(svg)/i.test(string) ? [] : invalidVoidTag(string);
 
     if (invalids.length) {
-      const sourceCode = context.getSourceCode();
+      const {sourceCode} = context;
       const [start] = template.range;
 
       for (const {offset, tag} of invalids) {
@@ -155,7 +155,7 @@ function create(context) {
 
   return {
     CallExpression(node) {
-      if (/test-/.test(context.getFilename())) {
+      if (/test-/.test(context.filename)) {
         return;
       }
 

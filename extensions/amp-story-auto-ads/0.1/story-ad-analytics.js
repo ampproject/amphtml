@@ -74,7 +74,7 @@ export class StoryAdAnalytics {
     );
   }
 
-  /**`
+  /**
    * Adds a variable for a specific ad that can be used in all subsequent triggers.
    * @param {number} adIndex
    * @param {string} varName

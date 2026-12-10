@@ -77,7 +77,10 @@ module.exports = {
 
     return {
       [selector](node) {
-        const ancestors = context.getAncestors().slice().reverse();
+        const ancestors = context.sourceCode
+          .getAncestors(node)
+          .slice()
+          .reverse();
         let ancestor = node;
         let last = node;
         let found = 0;

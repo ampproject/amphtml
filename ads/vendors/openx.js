@@ -100,7 +100,6 @@ export function openx(global, data) {
  */
 function standardImplementation(global, jssdk, dfpData) {
   writeScript(global, jssdk, () => {
-    /*eslint "local/camelcase": 0*/
     doubleclick(global, dfpData);
   });
 }

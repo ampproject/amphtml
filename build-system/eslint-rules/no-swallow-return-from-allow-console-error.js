@@ -8,7 +8,7 @@ module.exports = {
   create(context) {
     return {
       ReturnStatement(node) {
-        if (!/test/.test(context.getFilename())) {
+        if (!/test/.test(context.filename)) {
           return;
         }
         let {parent} = node;

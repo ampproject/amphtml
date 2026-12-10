@@ -2,7 +2,7 @@ const {readFile} = require('fs-extra');
 const {writeDiffOrFail} = require('../common/diff');
 
 const ignoreFile = '.gitignore';
-const syncIgnoreFiles = ['.prettierignore', '.eslintignore'];
+const syncIgnoreFiles = ['.prettierignore'];
 
 const ignoreListFiles = [ignoreFile, ...syncIgnoreFiles];
 

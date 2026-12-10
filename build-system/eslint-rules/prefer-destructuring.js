@@ -34,7 +34,7 @@ module.exports = {
       if (
         computed ||
         object.type === 'Super' ||
-        context.getCommentsBefore(property).length > 0 ||
+        context.sourceCode.getCommentsBefore(property).length > 0 ||
         property.type !== 'Identifier'
       ) {
         return false;
@@ -143,7 +143,7 @@ module.exports = {
         }
 
         const {init} = node;
-        if (context.getCommentsInside(node).length > 0) {
+        if (context.sourceCode.getCommentsInside(node).length > 0) {
           return;
         }
 
@@ -151,7 +151,7 @@ module.exports = {
           node,
           message: 'Use object destructuring',
           fix(fixer) {
-            const sourceCode = context.getSourceCode();
+            const {sourceCode} = context;
             const {object, property} = init;
             const {name} = property;
             const base = sourceCode.getText(object);
@@ -165,7 +165,7 @@ module.exports = {
        */
       'BlockStatement, Program': function (node) {
         const {body} = node;
-        const sourceCode = context.getSourceCode();
+        const {sourceCode} = context;
         const letMap = new Map();
         const constMap = new Map();
 
@@ -183,7 +183,10 @@ module.exports = {
             const decl = declarations[j];
             const {id, init} = decl;
 
-            if (!init || context.getCommentsInside(decl).length > 0) {
+            if (
+              !init ||
+              context.sourceCode.getCommentsInside(decl).length > 0
+            ) {
               continue;
             }
 

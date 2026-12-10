@@ -36,7 +36,10 @@ module.exports = {
   create(context) {
     return {
       ThisExpression(node) {
-        const ancestors = context.getAncestors().slice().reverse();
+        const ancestors = context.sourceCode
+          .getAncestors(node)
+          .slice()
+          .reverse();
 
         const maybeCall = ancestors[0];
         if (

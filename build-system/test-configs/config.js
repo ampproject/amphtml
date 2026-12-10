@@ -116,7 +116,7 @@ const lintGlobs = [
   '**/*.{js,jsx}',
   '**/*.{ts,tsx}',
   '!**/*.d.ts',
-  // To ignore a file / directory, add it to .eslintignore.
+  // To ignore a file / directory, add it to eslint.config.js.
 ];
 
 /**
