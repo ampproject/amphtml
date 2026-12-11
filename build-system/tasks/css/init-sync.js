@@ -1,16 +1,24 @@
 'use strict';
 
+const {parentPort} = require('worker_threads');
 const {transformCssString} = require('./jsify-css');
 
-/**
- * Wrapper for the asynchronous transformCssString that is used by transformCssSync()
- * in build-system/tasks/css/jsify-css-sync.js.
- *
- * @return {function(string, !Object=, !Object=): ReturnType<transformCssString>}
- */
-function init() {
-  return function (cssStr, opt_filename) {
-    return Promise.resolve(transformCssString(cssStr, opt_filename));
-  };
+if (parentPort) {
+  parentPort.on('message', async ({cssStr, opt_filename, port, signal}) => {
+    let response;
+    try {
+      response = {result: await transformCssString(cssStr, opt_filename)};
+    } catch (error) {
+      response = {error};
+    }
+    try {
+      port./*OK*/ postMessage(response);
+    } catch {
+      port./*OK*/ postMessage({error: new Error(String(response.error))});
+    } finally {
+      port.close();
+      Atomics.store(signal, 0, 1);
+      Atomics.notify(signal, 0);
+    }
+  });
 }
-module.exports = init;
