@@ -168,7 +168,7 @@ async function getZindex() {
   const filename = 'css/Z_INDEX.md';
   const rows = [
     tableHeaders,
-    tableHeaders.map(() => '-'),
+    tableHeaders.map(() => '---'),
     ...createTable(filesData),
   ];
   const table = rows.map((row) => row.join(' | ')).join('\n');

@@ -229,6 +229,7 @@ function createTask(
     const task = program.command(taskName, {isDefault: isDefaultTask});
     task.description(green(taskFunc.description));
     task.allowUnknownOption(); // Fall through to validateUsage()
+    task.allowExcessArguments(); // Option values with `=` fall through to validateUsage()
     task.helpOption('--help', 'Print this list of flags');
     task.usage('<flags>');
     for (const [flag, description] of Object.entries(taskFunc.flags ?? {})) {

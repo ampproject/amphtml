@@ -136,7 +136,7 @@ app.use('/request-bank/:bid/withdraw/:id/', (req, res) => {
       res.json({
         headers: result.headers,
         body: result.body,
-        url: result.url,
+        url: result.url.replace(/^\/+/, '/'),
       });
     }
     delete bank[req.params.bid][key];

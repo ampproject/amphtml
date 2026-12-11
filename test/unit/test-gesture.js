@@ -367,7 +367,6 @@ describes.sandboxed('Gestures', {}, (env) => {
 
   describe('Gestures - with shouldNotPreventdefault', () => {
     let element;
-    let clock;
     let recognizer;
     let recognizerMock;
     let gestures;
@@ -375,8 +374,6 @@ describes.sandboxed('Gestures', {}, (env) => {
     let onGesture;
 
     beforeEach(() => {
-      clock = env.sandbox.useFakeTimers();
-
       eventListeners = {};
       element = {
         addEventListener: (eventType, handler) => {

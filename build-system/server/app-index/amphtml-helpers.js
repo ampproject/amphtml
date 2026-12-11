@@ -56,13 +56,15 @@ const AmpDoc = ({body, canonical, css, head}) => {
           name="viewport"
           content="width=device-width,minimum-scale=1,initial-scale=1"
         />
-        ${css
-          ? html`
-              <style amp-custom>
-                ${css}
-              </style>
-            `
-          : ''}
+        ${
+          css
+            ? html`
+                <style amp-custom>
+                  ${css}
+                </style>
+              `
+            : ''
+        }
         <link rel="canonical" href="${canonical}" />
         ${boilerPlate}
         <script async src="https://cdn.ampproject.org/v0.js"></script>

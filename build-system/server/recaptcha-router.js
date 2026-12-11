@@ -39,7 +39,7 @@ recaptchaRouter.post('/submit', upload.array(), (req, res) => {
     message: 'Success!',
   };
 
-  Object.keys(req.body).forEach((bodyKey) => {
+  Object.keys(req.body ?? {}).forEach((bodyKey) => {
     responseJson[bodyKey] = req.body[bodyKey];
   });
 

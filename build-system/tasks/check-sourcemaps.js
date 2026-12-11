@@ -131,8 +131,8 @@ function checkSourcemapMappings(sourcemapJson, map) {
         code: 'class AbortController {',
       }
     : {
-        file: 'node_modules/@babel/runtime/helpers/esm/createClass.js',
-        code: 'function _defineProperties(target, props) {',
+        file: 'node_modules/@babel/runtime/helpers/esm/typeof.js',
+        code: 'function _typeof(o) {',
       };
 
   if (firstLineFile != expectedFirstLine.file) {

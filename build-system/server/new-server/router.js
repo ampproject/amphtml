@@ -2,7 +2,7 @@ const router = require('express').Router();
 // @ts-ignore
 const {transform} = require('./transforms/dist/transform');
 
-router.get('/examples/*.html', async (req, res, next) => {
+router.get(/^\/examples\/.*\.html$/i, async (req, res, next) => {
   let transformedHTML;
 
   // ?transform=0 or ?transform=false will force an opt-out of the
