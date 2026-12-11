@@ -309,13 +309,11 @@ function maybeAppendChildren(document, parent, childrenDef) {
   childrenDef.forEach((child) => {
     const tagName = child[0];
     const attributes = child[1];
-    if (
-      !(
-        typeof tagName === 'string' &&
-        typeof attributes === 'object' &&
-        attributes != null
-      )
-    ) {
+    if (!(
+      typeof tagName === 'string' &&
+      typeof attributes === 'object' &&
+      attributes != null
+    )) {
       throw new Error(child);
     }
     const element = document.createElement(tagName);

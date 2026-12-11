@@ -7,10 +7,7 @@ export type DatePickerMode = 'static' | 'overlay';
 export type DatePickerType = 'single' | 'range';
 export type DateFieldType = 'input' | 'start-input' | 'end-input';
 export type DatePickerState =
-  | 'overlay-closed'
-  | 'overlay-open-input'
-  | 'overlay-open-picker'
-  | 'static';
+  'overlay-closed' | 'overlay-open-input' | 'overlay-open-picker' | 'static';
 
 export type Range = {
   start: Date;

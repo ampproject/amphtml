@@ -207,13 +207,11 @@ export function getViewerInterceptResponse(win, ampdocSingle, input, init) {
   return whenUnblocked
     .then(() => viewer.isTrustedViewer())
     .then((viewerTrusted) => {
-      if (
-        !(
-          viewerTrusted ||
-          getMode(win).localDev ||
-          isExperimentOn(win, 'untrusted-xhr-interception')
-        )
-      ) {
+      if (!(
+        viewerTrusted ||
+        getMode(win).localDev ||
+        isExperimentOn(win, 'untrusted-xhr-interception')
+      )) {
         return;
       }
       const messagePayload = {

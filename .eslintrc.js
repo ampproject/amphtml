@@ -148,6 +148,18 @@ module.exports = {
           'jsx',
           'jsxFrag',
         ],
+        'inlineTags': [
+          'code',
+          'see',
+          'link',
+          'linkcode',
+          'linkplain',
+          'tutorial',
+          'inheritDoc',
+          'label',
+          'include',
+          'includeCode',
+        ],
       },
     ],
     'jsdoc/check-types': [
@@ -290,6 +302,7 @@ module.exports = {
       2,
       {
         'argsIgnorePattern': '^(var_args$|opt_|unused)',
+        'caughtErrors': 'none',
         'varsIgnorePattern': '(AmpElement|Def|Interface)$',
       },
     ],
@@ -512,6 +525,11 @@ module.exports = {
       // Allow sinon stub for release tagger tests
       'files': ['build-system/release-tagger/test/**'],
       'rules': {'local/no-forbidden-terms': 0},
+    },
+    {
+      // Jest setup file for `amp babel-plugin-tests`.
+      'files': ['build-system/babel-plugins/testSetupFile.js'],
+      'env': {'jest': true},
     },
   ],
 };

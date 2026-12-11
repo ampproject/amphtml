@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "amp visual diff",
   "devDependencies": {
-    "@inquirer/prompts": "8.3.0",
-    "@percy/core": "1.30.6",
+    "@inquirer/prompts": "9.0.0",
+    "@percy/core": "1.33.1",
     "@percy/puppeteer": "2.0.2",
-    "@percy/sdk-utils": "1.30.6",
-    "@puppeteer/browsers": "3.0.3",
-    "puppeteer-core": "25.0.4"
+    "@percy/sdk-utils": "1.33.1",
+    "@puppeteer/browsers": "3.3.1",
+    "puppeteer-core": "26.0.0"
   }
 }

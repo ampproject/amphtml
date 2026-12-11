@@ -36,12 +36,10 @@ module.exports = function (context) {
       const {parent} = node;
       if (parent.type === 'MemberExpression' && parent.property === node) {
         const grandParent = parent.parent;
-        if (
-          !(
-            grandParent.type === 'AssignmentExpression' &&
-            grandParent.left === parent
-          )
-        ) {
+        if (!(
+          grandParent.type === 'AssignmentExpression' &&
+          grandParent.left === parent
+        )) {
           return;
         }
       }

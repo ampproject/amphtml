@@ -7,9 +7,9 @@
     ],
     "outDir": "dist",
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "target": "ES2020",
-    "module": "CommonJS",
+    "module": "nodenext",
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
@@ -36,6 +36,7 @@
     "./babel-plugins/**/(input|output).js",
     "./eslint-rules/**/*.js",
     "./externs/**/*.js",
+    "./server/new-server/transforms/dist/**",
     "./tasks/make-extension/template/**/*.js"
   ]
 }

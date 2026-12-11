@@ -1,7 +1,6 @@
 const router = require('express').Router();
 
-router.use('/form/post/success', function (req, res) {
-  delete req.query.__amp_source_origin;
+router.use('/form/post/success', function (_req, res) {
   res.json({
     name: 'John Miller',
     interests: [{title: 'Football'}, {title: 'Basketball'}, {title: 'Writing'}],
