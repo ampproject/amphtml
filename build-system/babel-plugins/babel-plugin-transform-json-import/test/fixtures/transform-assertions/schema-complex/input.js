@@ -1,3 +1,3 @@
-import validate from './complex.schema.json' assert {type: 'json-schema'};
+import validate from './complex.schema.json' with {type: 'json-schema'};
 
 console./*OK*/ log(validate({}));

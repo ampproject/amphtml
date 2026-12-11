@@ -73,8 +73,8 @@ module.exports = function (babel) {
   let hasBaseModule = false;
 
   /**
-   * @param {babel.NodePath<babel.types.ObjectProperty>} path
-   * @return {?babel.Node}
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.ObjectProperty>} path
+   * @return {?import('@babel/core').types.Node}
    */
   function transformProp(path) {
     // @ts-ignore
@@ -105,8 +105,8 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {(babel.Node|null)[]} props
-   * @return {?babel.Node}
+   * @param {(import('@babel/core').types.Node|null)[]} props
+   * @return {?import('@babel/core').types.Node}
    */
   function mergeBinaryConcat(props) {
     let expr = null;

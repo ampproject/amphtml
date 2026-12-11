@@ -166,8 +166,8 @@ function getImportCode(validatorFns) {
  *    portions.
  * @param {string} code
  * @param {Set<string>} taken
- * @param {babel.TransformOptions=} config
- * @return {{result: babel.BabelFileResult | null, name: string}}
+ * @param {babel.InputOptions=} config
+ * @return {{result: babel.FileResult | null, name: string}}
  */
 function transformAjvCode(code, taken, config) {
   const {template, types: t} = babel;
@@ -268,7 +268,7 @@ function transformAjvCode(code, taken, config) {
   /**
    * Resolves static references to object properties as deeply as possible,
    * and hoists references to those values.
-   * @param {import('@babel/traverse').Binding} binding
+   * @param {babel.NodePath['scope']['bindings'][string]} binding
    */
   function hoistProperties(binding) {
     const {constant, identifier, path, referencePaths} = binding;
@@ -371,7 +371,7 @@ function transformAjvCode(code, taken, config) {
     return renamed;
   }
 
-  /** @type {babel.PluginObj} */
+  /** @type {babel.PluginObject} */
   const plugin = {
     visitor: {
       Program: {
@@ -434,7 +434,7 @@ function transformAjvCode(code, taken, config) {
   };
   const result = babel.transformSync(code, {
     ...config,
-    plugins: [...(config?.plugins || []), plugin],
+    plugins: [...(config?.plugins || []), () => plugin],
   });
   return {result, name};
 }

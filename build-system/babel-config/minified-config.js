@@ -19,9 +19,9 @@ function getMinifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
   const reactJsxPlugin = [
     '@babel/plugin-transform-react-jsx',
     {
+      runtime: 'classic',
       pragma: 'Preact.createElement',
       pragmaFrag: 'Preact.Fragment',
-      useSpread: true,
     },
   ];
   const replacePlugin = getReplacePlugin(opt_replacePluginOverrides);
@@ -64,13 +64,12 @@ function getMinifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
       BUILD_CONSTANTS,
     ],
     !isEsmBuild
-      ? ['@babel/plugin-transform-for-of', {loose: true, allowArrayLike: true}]
+      ? ['@babel/plugin-transform-for-of', {allowArrayLike: true}]
       : null,
   ].filter(Boolean);
   const presetEnv = [
     '@babel/preset-env',
     {
-      bugfixes: true,
       modules: false,
       targets: isEsmBuild ? {esmodules: true} : {ie: 11, chrome: 41},
       shippedProposals: true,
@@ -79,7 +78,11 @@ function getMinifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
   ];
   const presetTypescript = [
     '@babel/preset-typescript',
-    {jsxPragma: 'Preact', jsxPragmaFrag: 'Preact.Fragment'},
+    {
+      jsxPragma: 'Preact',
+      jsxPragmaFrag: 'Preact.Fragment',
+      onlyRemoveTypeImports: false,
+    },
   ];
 
   return {
@@ -93,6 +96,7 @@ function getMinifiedConfig(buildFor = 'preact', opt_replacePluginOverrides) {
       noClassCalls: true,
       setClassMethods: true,
       setPublicClassFields: true,
+      skipForOfIteratorClosing: !isEsmBuild,
     },
   };
 }

@@ -81,7 +81,8 @@ module.exports = {
       // This makes it possible to eventually enable the built-in import linting
       // rules to detect invalid imports, imports of things that aren't
       // exported, etc.
-      'babel-module': getImportResolver(),
+      [require.resolve('./build-system/babel-config/import-resolver')]:
+        getImportResolver(),
     },
     'import/extensions': ['.js', '.jsx'],
     'import/external-module-folders': ['node_modules', 'third_party'],

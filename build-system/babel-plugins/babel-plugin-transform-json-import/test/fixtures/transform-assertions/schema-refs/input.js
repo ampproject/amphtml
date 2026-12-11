@@ -1,4 +1,4 @@
-import validateRefs from './refs.schema.json' assert {type: 'json-schema'};
+import validateRefs from './refs.schema.json' with {type: 'json-schema'};
 
 console./*OK*/ log(
   validateRefs({

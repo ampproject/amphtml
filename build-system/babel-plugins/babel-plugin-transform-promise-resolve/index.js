@@ -2,10 +2,9 @@ const pathmodule = require('path');
 const {addNamed} = require('@babel/helper-module-imports');
 
 /**
- * @interface {babel.PluginPass}
- * @param {babel} babel
+ * @param {import('@babel/core')} babel
  * @param {*} options
- * @return {babel.PluginObj}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel, options = {}) {
   const {types: t} = babel;

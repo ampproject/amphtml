@@ -1,1 +1,1 @@
-import validate from './format-unsupported.schema.json' assert {type: 'json-schema'};
+import validate from './format-unsupported.schema.json' with {type: 'json-schema'};

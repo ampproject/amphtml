@@ -1,6 +1,6 @@
 {
   "plugins": [
     "../../../..",
-    "@babel/plugin-transform-react-jsx"
+    ["@babel/plugin-transform-react-jsx", {"runtime": "classic"}]
   ]
 }
