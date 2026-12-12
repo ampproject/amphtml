@@ -290,6 +290,12 @@ const DENYLISTED_PROTOCOLS = /^(?:\w+script|data|blob):/i;
 // Same as DENYLISTED_PROTOCOLS modulo those handled by DOMPurify.
 const EXTENDED_DENYLISTED_PROTOCOLS = /^(?:blob):/i;
 
+// Event handler content attributes, e.g. "onclick". Names that merely start
+// with "on" are not event handlers and stay allowed: AMP's "on" action
+// attribute, amp-font's "on-load-add-class" and amp-position-observer's
+// "once".
+const EVENT_HANDLER_ATTR = /^on(?!ce$)[a-z]+$/;
+
 // From https://github.com/cure53/DOMPurify/blob/master/src/regexp.js.
 const ATTR_WHITESPACE =
   /[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205f\u3000]/g;
@@ -390,6 +396,13 @@ export function isValidAttr(
     if (DENYLISTED_PROTOCOLS.test(attrValueWithoutWhitespace)) {
       return false;
     }
+  }
+
+  // Event handlers are never allowed. DOMPurify only rejects them via its
+  // attribute allowlist, which the purifier opts out of for AMP elements, so
+  // the check can't be left to DOMPurify when opt_purify is set.
+  if (EVENT_HANDLER_ATTR.test(attrName)) {
+    return false;
   }
 
   // Don't allow certain protocols that are otherwise "safe".

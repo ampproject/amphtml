@@ -283,6 +283,17 @@ describes.sandboxed('DOMPurify-based', {}, (env) => {
       });
     });
 
+    it('should NOT output event handlers on AMP elements', () => {
+      allowConsoleError(() => {
+        expect(purify('<amp-img onclick="alert(1)"></amp-img>')).to.be.equal(
+          '<amp-img i-amphtml-ignore=""></amp-img>'
+        );
+        expect(
+          purify('<amp-carousel onmouseover="alert(1)"></amp-carousel>')
+        ).to.be.equal('<amp-carousel i-amphtml-key="1"></amp-carousel>');
+      });
+    });
+
     it('should NOT output denylisted values for class attributes', () => {
       allowConsoleError(() => {
         expect(purify('<p class="i-amphtml-">hello</p>')).to.be.equal(
@@ -930,6 +941,17 @@ describes.sandboxed('validateAttributeChange', {}, () => {
     expect(vac('amp-carousel', 'slide', '1')).to.be.true;
     expect(vac('amp-accordion', 'expanded', '')).to.be.true;
     expect(vac('amp-img', 'on', 'tap: AMP.print')).to.be.true;
+  });
+
+  it('should disallow event handler attributes', () => {
+    purifier.isValidAttribute = () => false;
+
+    expect(vac('amp-img', 'onclick', 'alert(1)')).to.be.false;
+    expect(vac('amp-carousel', 'onmouseover', 'alert(1)')).to.be.false;
+    // Attributes that merely start with "on" are not event handlers.
+    expect(vac('amp-img', 'on', 'tap: AMP.print')).to.be.true;
+    expect(vac('amp-font', 'on-load-add-class', 'loaded')).to.be.true;
+    expect(vac('amp-position-observer', 'once', 'once')).to.be.true;
   });
 
   it('should perform AMP runtime validations', () => {
