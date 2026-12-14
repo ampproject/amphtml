@@ -495,6 +495,33 @@ describes.realWin('Linker Manager', {amp: true}, (env) => {
       });
     });
 
+    it('should not match hostnames that only end with the cookie domain', () => {
+      env.sandbox
+        .stub(Cookies, 'getHighestAvailableDomain')
+        .returns('test.com');
+      const config = {
+        linkers: {
+          enabled: true,
+          testLinker1: {
+            ids: {
+              id: '111',
+            },
+          },
+        },
+      };
+
+      const lm = new LinkerManager(ampdoc, config, /* type */ null, element);
+      return lm.init().then(() => {
+        const suffixOnly = clickAnchor('https://eviltest.com/path');
+        const dashedSuffixOnly = clickAnchor('https://evil-test.com/path');
+        const subdomain = clickAnchor('https://foo.test.com/path');
+
+        expect(suffixOnly).to.not.contain('testLinker1=');
+        expect(dashedSuffixOnly).to.not.contain('testLinker1=');
+        expect(subdomain).to.contain('testLinker1=');
+      });
+    });
+
     it('should match friendly domain as fallback', () => {
       env.sandbox.stub(Cookies, 'getHighestAvailableDomain').returns(null);
       const config = {
