@@ -909,6 +909,44 @@ describes.realWin(
       expect(iframe.getAttribute('src')).to.contain(newSrc);
     });
 
+    it('should reject a mutated `src` before the frame is created', async () => {
+      const ampIframe = createAmpIframe(env, {
+        src: iframeSrc,
+        sandbox: 'allow-scripts allow-same-origin',
+        width: 100,
+        height: 100,
+      });
+      const impl = await ampIframe.getImpl();
+      expect(impl.iframe_).to.be.null;
+      const builtSrc = impl.iframeSrc;
+      const scriptUrl = /* eslint no-script-url: 0 */ 'javascript:alert(1)//';
+      allowConsoleError(() => {
+        expect(() => {
+          impl.mutatedAttributesCallback({src: scriptUrl});
+        }).to.throw(/Must start with https/);
+      });
+      expect(impl.iframeSrc).to.equal(builtSrc);
+    });
+
+    it('should not cache a rejected `src` mutation', async () => {
+      const ampIframe = createAmpIframe(env, {
+        src: iframeSrc,
+        sandbox: 'allow-scripts allow-same-origin',
+        width: 100,
+        height: 100,
+      });
+      await waitForAmpIframeLayoutPromise(doc, ampIframe);
+      const impl = await ampIframe.getImpl(false);
+      const laidOutSrc = impl.iframeSrc;
+      allowConsoleError(() => {
+        expect(() => {
+          impl.mutatedAttributesCallback({src: location.href});
+        }).to.throw(/must not be equal to container/);
+      });
+      expect(impl.iframeSrc).to.equal(laidOutSrc);
+      expect(ampIframe.querySelector('iframe').src).to.equal(laidOutSrc);
+    });
+
     describe('consent-data message', () => {
       let impl;
       let iframe;
