@@ -18,7 +18,7 @@ import {parseQueryString} from '#core/types/string/url';
 
 import {initLogConstructor, setReportError, user} from '#utils/log';
 
-import {TAG} from './vars';
+import {StorageKeys, TAG} from './vars';
 import {WindowMessenger} from './window-messenger';
 
 import {reportError} from '../../../src/error-reporting';
@@ -26,6 +26,13 @@ import {getMode} from '../../../src/mode';
 
 initLogConstructor();
 setReportError(reportError);
+
+/**
+ * The localStorage entries this frame will read out of the canonical origin on
+ * behalf of the AMP page.
+ * @const {!Array<string>}
+ */
+const ALLOWED_STORAGE_KEYS = [StorageKeys.NOTIFICATION_PERMISSION];
 
 /**
  * @typedef {{
@@ -176,7 +183,11 @@ export class AmpWebPushHelperFrame {
 
     try {
       // Reply with our standard notification permission state response
-      if (message && message.key && this.window_.localStorage) {
+      if (
+        message &&
+        ALLOWED_STORAGE_KEYS.includes(message.key) &&
+        this.window_.localStorage
+      ) {
         storageValue = this.window_.localStorage.getItem(message.key);
       } else {
         user().warn(TAG, 'LocalStorage retrieval failed.');
