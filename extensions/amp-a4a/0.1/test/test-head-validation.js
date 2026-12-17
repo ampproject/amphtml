@@ -2,7 +2,7 @@ import {rootNodeFor} from '#core/dom';
 
 import {Services} from '#service';
 
-import {processHead} from '../head-validation';
+import {processHead, removeDisallowedMeta} from '../head-validation';
 
 describes.realWin('head validation', {amp: true}, (env) => {
   let adElement;
@@ -36,6 +36,29 @@ describes.realWin('head validation', {amp: true}, (env) => {
       const validated = processHead(env.win, adElement, head);
       expect(validated.head.querySelector('title')).to.exist;
       expect(validated.head.querySelector('meta')).to.exist;
+    });
+
+    it('keeps meta http-equiv pragmas allowed by the amp4ads validator', () => {
+      head.innerHTML = `
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta http-equiv="content-language" content="en">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      `;
+      const validated = processHead(env.win, adElement, head);
+      expect(validated.head.querySelectorAll('meta')).to.have.length(3);
+    });
+
+    it('removes meta http-equiv pragmas not allowed by the validator', () => {
+      head.innerHTML = `
+        <meta name="viewport" content="width=device-width">
+        <meta http-equiv="refresh" content="0;url=https://evil.com/">
+        <meta http-equiv="Refresh" content="0;url=https://evil.com/">
+        <meta http-equiv="set-cookie" content="a=b">
+        <meta http-equiv="" content="">
+      `;
+      const validated = processHead(env.win, adElement, head);
+      expect(validated.head.querySelector('meta[http-equiv]')).not.to.exist;
+      expect(validated.head.querySelector('meta[name="viewport"]')).to.exist;
     });
 
     it('removes unknown elements', () => {
@@ -204,6 +227,23 @@ describes.realWin('head validation', {amp: true}, (env) => {
       `;
       const validated = processHead(env.win, adElement, head);
       expect(validated.head.querySelector('style')).not.to.exist;
+    });
+  });
+
+  describe('removeDisallowedMeta', () => {
+    it('removes disallowed pragmas anywhere under the root', () => {
+      const body = env.win.document.createElement('body');
+      body.innerHTML = `
+        <meta http-equiv="refresh" content="0;url=https://evil.com/">
+        <div><p><meta http-equiv="refresh" content="1;url=https://evil.com/"></p></div>
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="amp-cta-url" content="https://example.com/">
+        <p class="content">hello</p>
+      `;
+      removeDisallowedMeta(body);
+      expect(body.querySelector('meta[http-equiv="refresh"]')).not.to.exist;
+      expect(body.querySelectorAll('meta')).to.have.length(2);
+      expect(body.querySelector('.content').textContent).to.equal('hello');
     });
   });
 });

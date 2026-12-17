@@ -55,6 +55,9 @@ export class DomTransformStream {
     /** @private {boolean} */
     this.shouldTransfer_ = false;
 
+    /** @private {?function(!Element)} */
+    this.sanitizer_ = null;
+
     /** @private @const */
     this.transferThrottle_ =
       opt_transferThrottleFunc || DEFAULT_TRANSFER_THROTTLE_FUNC;
@@ -101,9 +104,12 @@ export class DomTransformStream {
   /**
    * Start the body transfer process. Should only be called once.
    * @param {!Element} targetBody body element to be appended to.
+   * @param {function(!Element)=} opt_sanitizer Called with the detached body
+   *     right before each chunk of its children is moved into `targetBody`,
+   *     so nodes can be removed before they become part of a live document.
    * @return {!Promise} resolves when doc has been fully transferred.
    */
-  transferBody(targetBody) {
+  transferBody(targetBody, opt_sanitizer) {
     devAssertElement(
       targetBody,
       'No target body given to DomTransformStream.transferBody'
@@ -115,6 +121,7 @@ export class DomTransformStream {
     );
 
     this.shouldTransfer_ = true;
+    this.sanitizer_ = opt_sanitizer || null;
     this.targetBodyResolver_(targetBody);
 
     this.headPromise_.then(() => {
@@ -148,6 +155,9 @@ export class DomTransformStream {
         this.currentChunkTransferPromise_ = null;
         const targetBody = resolvedElements[0];
         removeNoScriptElements(devAssertElement(this.detachedBody_));
+        if (this.sanitizer_) {
+          this.sanitizer_(this.detachedBody_);
+        }
         while (this.detachedBody_.firstChild) {
           targetBody.appendChild(this.detachedBody_.firstChild);
         }

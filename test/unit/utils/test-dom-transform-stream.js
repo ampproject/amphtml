@@ -104,6 +104,42 @@ describes.fakeWin('DomTransformStream', {amp: true}, (env) => {
       expect(body.querySelector('child-two')).to.exist;
     });
 
+    it('should run the sanitizer on each chunk before it is moved', async () => {
+      const {body} = win.document;
+      const sanitizer = env.sandbox.spy((detachedBody) => {
+        const meta = detachedBody.querySelector('meta[http-equiv]');
+        meta && meta.remove();
+      });
+      detachedDoc.write(`
+        <!doctype html>
+          <html ⚡>
+          <head>
+            <script async src="https://cdn.ampproject.org/v0.js"></script>
+          </head>
+          <body>
+            <meta http-equiv="refresh" content="0;url=https://evil.com/">
+            <child-one></child-one>
+     `);
+      transformer.onChunk(detachedDoc);
+      transformer.transferBody(body /* targetBody */, sanitizer);
+      await flush();
+
+      expect(sanitizer).to.have.been.calledOnce;
+      expect(body.querySelector('child-one')).to.exist;
+      expect(body.querySelector('meta[http-equiv]')).not.to.exist;
+
+      detachedDoc.write(`
+        <div><meta http-equiv="refresh" content="0;url=https://evil.com/"></div>
+        <child-two></child-two>
+      `);
+      transformer.onChunk(detachedDoc);
+      await flush();
+
+      expect(sanitizer).to.have.been.calledTwice;
+      expect(body.querySelector('child-two')).to.exist;
+      expect(body.querySelector('meta[http-equiv]')).not.to.exist;
+    });
+
     it('should transfer <body> attributes to target body element', async () => {
       const {body} = win.document;
       detachedDoc.write(`
