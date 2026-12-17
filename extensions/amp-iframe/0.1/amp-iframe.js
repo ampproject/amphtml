@@ -559,13 +559,17 @@ export class AmpIframe extends AMP.BaseElement {
   mutatedAttributesCallback(mutations) {
     const src = mutations['src'];
     if (src !== undefined) {
-      this.iframeSrc = /** @type {?string} */ (this.transformSrc_(src));
+      // Validate before caching: `layoutCallback` builds the frame straight
+      // from `iframeSrc` rather than re-reading the attribute, so a value
+      // stored here unchecked is applied whenever the frame is (re)created.
+      const iframeSrc = this.assertSource_(
+        /** @type {string} */ (this.transformSrc_(src)),
+        window.location.href,
+        this.sandbox_
+      );
+      this.iframeSrc = iframeSrc;
       if (this.iframe_) {
-        this.iframe_.src = this.assertSource_(
-          /** @type {string} */ (this.iframeSrc),
-          window.location.href,
-          this.sandbox_
-        );
+        this.iframe_.src = iframeSrc;
       }
     }
     if (this.iframe_ && mutations['title']) {
