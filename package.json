@@ -100,7 +100,7 @@
     "enzyme-adapter-preact-pure": "4.1.0",
     "esbuild": "0.28.2",
     "escodegen": "2.1.0",
-    "eslint": "9.39.5",
+    "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-chai-expect": "4.1.1",
     "eslint-plugin-eslint-plugin": "7.6.2",
