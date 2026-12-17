@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "amp visual diff",
   "devDependencies": {
-    "@inquirer/prompts": "9.0.0",
+    "@inquirer/prompts": "10.0.1",
     "@percy/core": "1.33.1",
     "@percy/puppeteer": "2.0.2",
     "@percy/sdk-utils": "1.33.1",
