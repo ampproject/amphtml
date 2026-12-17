@@ -80,7 +80,7 @@ class AmpMegaphone extends AMP.BaseElement {
     }
   }
 
-  /**@override*/
+  /** @override */
   layoutCallback() {
     const iframe = this.element.ownerDocument.createElement('iframe');
 

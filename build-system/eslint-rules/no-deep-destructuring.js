@@ -14,20 +14,22 @@
  *
  * @return {!Object}
  */
-module.exports = function (context) {
-  const isPatternOrProperty = (node) =>
-    node.type === 'Property' || node.type === 'ArrayPattern';
+module.exports = {
+  create(context) {
+    const isPatternOrProperty = (node) =>
+      node.type === 'Property' || node.type === 'ArrayPattern';
 
-  return {
-    ObjectPattern: function (node) {
-      if (isPatternOrProperty(node.parent)) {
-        context.report({node, message: 'No deep destructuring allowed.'});
-      }
-    },
-    ArrayPattern: function (node) {
-      if (isPatternOrProperty(node.parent)) {
-        context.report({node, message: 'No deep destructuring allowed.'});
-      }
-    },
-  };
+    return {
+      ObjectPattern: function (node) {
+        if (isPatternOrProperty(node.parent)) {
+          context.report({node, message: 'No deep destructuring allowed.'});
+        }
+      },
+      ArrayPattern: function (node) {
+        if (isPatternOrProperty(node.parent)) {
+          context.report({node, message: 'No deep destructuring allowed.'});
+        }
+      },
+    };
+  },
 };

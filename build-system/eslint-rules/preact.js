@@ -15,6 +15,7 @@
 module.exports = {
   meta: {
     fixable: 'code',
+    schema: false,
   },
 
   create(context) {
@@ -40,7 +41,7 @@ module.exports = {
         ].join('\n\t'),
 
         fix(fixer) {
-          const ancestors = context.getAncestors();
+          const ancestors = context.sourceCode.getAncestors(node);
           const program = ancestors[0];
           let firstImport = program.body.find(
             (node) => node.type === 'ImportDeclaration'

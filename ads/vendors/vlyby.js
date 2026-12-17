@@ -1,4 +1,3 @@
-/* eslint-disable require-jsdoc */
 import {validateData} from '#3p/3p';
 
 /**
@@ -38,6 +37,10 @@ export function vlyby(global, data) {
   //create Script
   createScript(global, containerId);
 
+  /**
+   * @param {!Window} global
+   * @param {string} id
+   */
   function createScript(global, id) {
     const s = global.document.createElement('script');
     const referrer = data['pubref'] || global.context.canonicalUrl;
@@ -51,6 +54,10 @@ export function vlyby(global, data) {
     s.setAttribute('data-PubRef', referrer);
     global.document.getElementById('c').appendChild(s);
   }
+  /**
+   * @param {!Window} global
+   * @param {string} id
+   */
   function createContainer(global, id) {
     const d = global.document.createElement('div');
     d.id = id;

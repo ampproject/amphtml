@@ -11,59 +11,64 @@
 // Bad:
 // const [b] = value;
 // function bad([b]) {}
-module.exports = function (context) {
-  /**
-   * @param {*} node
-   * @return {boolean}
-   */
-  function isAllowed(node) {
-    const {parent} = node;
-    if (parent.type !== 'VariableDeclarator') {
+module.exports = {
+  create(context) {
+    /**
+     * @param {*} node
+     * @return {boolean}
+     */
+    function isAllowed(node) {
+      const {parent} = node;
+      if (parent.type !== 'VariableDeclarator') {
+        return false;
+      }
+      const {init} = parent;
+
+      if (!init || init.type !== 'CallExpression') {
+        return false;
+      }
+
+      const {callee} = init;
+
+      if (callee.type === 'Identifier') {
+        return callee.name.startsWith('use');
+      }
+
+      if (callee.type === 'MemberExpression') {
+        const {computed, object, property} = callee;
+        if (computed) {
+          return false;
+        }
+        if (
+          object.type !== 'Identifier' ||
+          object.name.toLowerCase() !== 'preact'
+        ) {
+          return false;
+        }
+        if (
+          property.type !== 'Identifier' ||
+          !property.name.startsWith('use')
+        ) {
+          return false;
+        }
+        return true;
+      }
+
       return false;
     }
-    const {init} = parent;
 
-    if (!init || init.type !== 'CallExpression') {
-      return false;
-    }
+    return {
+      ArrayPattern: function (node) {
+        if (isAllowed(node)) {
+          return;
+        }
 
-    const {callee} = init;
-
-    if (callee.type === 'Identifier') {
-      return callee.name.startsWith('use');
-    }
-
-    if (callee.type === 'MemberExpression') {
-      const {computed, object, property} = callee;
-      if (computed) {
-        return false;
-      }
-      if (
-        object.type !== 'Identifier' ||
-        object.name.toLowerCase() !== 'preact'
-      ) {
-        return false;
-      }
-      if (property.type !== 'Identifier' || !property.name.startsWith('use')) {
-        return false;
-      }
-      return true;
-    }
-
-    return false;
-  }
-
-  return {
-    ArrayPattern: function (node) {
-      if (isAllowed(node)) {
-        return;
-      }
-
-      context.report({
-        node,
-        message:
-          'Array Destructuring is only allowed on known array-returning preact hooks',
-      });
-    },
-  };
+        context.report({
+          node,
+          message:
+            'Array Destructuring is only allowed on known array-returning preact hooks',
+        });
+      },
+    };
+  },
 };

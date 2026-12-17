@@ -10,25 +10,31 @@ const {relative} = require('path');
 
 const addPeriod = (str) => (/.\s*$/.test(str) ? str : `${str}.`);
 
-module.exports = function (context) {
-  return {
-    Program() {
-      const filename = relative(process.cwd(), context.getFilename());
-      const sourceCode = context.getSourceCode();
-      const contents = sourceCode.text;
+module.exports = {
+  meta: {
+    schema: false,
+  },
 
-      for (const terms of context.options) {
-        for (const report of matchForbiddenTerms(filename, contents, terms)) {
-          const {loc, match, message} = report;
-          const formattedMatch = cyan(`"${match}"`);
-          context.report({
-            loc,
-            message:
-              `Forbidden: ${formattedMatch}.` +
-              (message ? ` ${addPeriod(message)}` : ''),
-          });
+  create(context) {
+    return {
+      Program() {
+        const filename = relative(process.cwd(), context.filename);
+        const {sourceCode} = context;
+        const contents = sourceCode.text;
+
+        for (const terms of context.options) {
+          for (const report of matchForbiddenTerms(filename, contents, terms)) {
+            const {loc, match, message} = report;
+            const formattedMatch = cyan(`"${match}"`);
+            context.report({
+              loc,
+              message:
+                `Forbidden: ${formattedMatch}.` +
+                (message ? ` ${addPeriod(message)}` : ''),
+            });
+          }
         }
-      }
-    },
-  };
+      },
+    };
+  },
 };
