@@ -24,6 +24,6 @@
     "promise": "8.3.0"
   },
   "devDependencies": {
-    "jasmine": "7.0.0"
+    "jasmine": "7.1.0"
   }
 }
