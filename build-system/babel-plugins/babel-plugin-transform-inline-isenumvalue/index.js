@@ -137,10 +137,13 @@ module.exports = function (babel) {
     if (bindingPath.isImportSpecifier()) {
       evaluated = resolveImportedEnum(bindingPath, filename);
     } else if (bindingPath.isVariableDeclarator()) {
-      evaluated = {
-        name: path.node.name,
-        ...bindingPath.get('init').evaluate(),
-      };
+      const init = bindingPath.get('init');
+      if (init.isExpression()) {
+        evaluated = {
+          name: path.node.name,
+          ...init.evaluate(),
+        };
+      }
     }
 
     nodeEnumCache.set(bindingPath.node, evaluated);

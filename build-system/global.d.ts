@@ -1,4 +1,17 @@
+import * as BabelCore from '@babel/core';
+
 declare global {
+  // Babel 8 ships its own types without @types/babel__core's global `babel` namespace.
+  type babel = typeof BabelCore;
+  namespace babel {
+    type NodePath<T extends BabelCore.types.Node | null = BabelCore.types.Node> =
+      BabelCore.NodePath<T>;
+    type PluginObj<S extends BabelCore.PluginPass = BabelCore.PluginPass> =
+      BabelCore.PluginObject<S>;
+    type PluginPass = BabelCore.PluginPass;
+    export import types = BabelCore.types;
+  }
+
   interface CompilerNode {
     type: string;
     name: string;

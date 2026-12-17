@@ -151,6 +151,11 @@ module.exports = function (babel) {
           'You should not use spread properties in style object expressions.'
         );
       }
+      if (!prop.isObjectProperty()) {
+        throw prop.buildCodeFrameError(
+          'You should not use methods in style object expressions.'
+        );
+      }
       if (prop.node.computed) {
         throw prop
           .get('key')

@@ -43,7 +43,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath<import('@babel/types').Program>} path
+   * @param {babel.NodePath<babel.types.Program>} path
    * @param {babel.types.Statement} wrapper
    */
   function injectWrapper(path, wrapper) {
