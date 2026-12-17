@@ -123,7 +123,7 @@ module.exports = function (babel) {
     return expr;
   }
 
-  /** @param {babel.NodePath} path */
+  /** @param {import('@babel/core').NodePath} path */
   function replaceExpression(path) {
     if (path.isLogicalExpression()) {
       if (
@@ -143,7 +143,10 @@ module.exports = function (babel) {
     if (!path.isObjectExpression()) {
       return;
     }
-    path = /** @type {babel.NodePath<babel.types.ObjectExpression>} */ (path);
+    path =
+      /** @type {import('@babel/core').NodePath<import('@babel/core').types.ObjectExpression>} */ (
+        path
+      );
     // @ts-ignore - expects NodePath|NodePath[] but it's always NodePath[]
     const props = path.get('properties').map((prop) => {
       if (prop.isSpreadElement()) {

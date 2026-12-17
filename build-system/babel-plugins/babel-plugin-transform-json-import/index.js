@@ -17,8 +17,8 @@ const {readJson} = require('../../json-locales');
  * const key = JSON.parse('{"imported": "json"}');
  * ```
  *
- * @param {babel} babel
- * @return {babel.PluginObj}
+ * @param {import('@babel/core')} babel
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel) {
   const {template, types: t} = babel;
@@ -26,9 +26,9 @@ module.exports = function (babel) {
   /**
    * @type {{
    *  [type: string]: (
-   *    path: babel.NodePath,
+   *    path: import('@babel/core').NodePath,
    *    jsonPath: string
-   *  ) => babel.types.Expression,
+   *  ) => import('@babel/core').types.Expression,
    * }}
    */
   const typeAssertions = {

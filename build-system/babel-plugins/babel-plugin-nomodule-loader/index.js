@@ -27,7 +27,7 @@ module.exports = function (babel) {
 
   /**
    * @param {object} replacements
-   * @return {babel.types.Statement}
+   * @return {import('@babel/core').types.Statement}
    */
   function buildWrapper(replacements) {
     if (!wrapperTemplate) {
@@ -43,8 +43,8 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath<babel.types.Program>} path
-   * @param {babel.types.Statement} wrapper
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.Program>} path
+   * @param {import('@babel/core').types.Statement} wrapper
    */
   function injectWrapper(path, wrapper) {
     const {body, directives} = path.node;
