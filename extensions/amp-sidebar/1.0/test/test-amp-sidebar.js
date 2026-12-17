@@ -330,7 +330,7 @@ describes.realWin(
         expect(win.getComputedStyle(sidebarElement).maxWidth).to.equal('600px');
         expect(win.getComputedStyle(sidebarElement).minWidth).to.equal('200px');
         expect(win.getComputedStyle(sidebarElement).outline).to.equal(
-          'rgb(255, 0, 0) solid 1px'
+          '1px solid rgb(255, 0, 0)'
         );
         expect(win.getComputedStyle(sidebarElement).zIndex).to.equal('15');
 

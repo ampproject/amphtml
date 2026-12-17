@@ -155,7 +155,7 @@ describes.sandboxed('BentoSidebar preact component', {}, (env) => {
       expect(sidebarElement.style.maxHeight).to.equal('400px');
       expect(sidebarElement.style.maxWidth).to.equal('500px');
       expect(sidebarElement.style.minWidth).to.equal('200px');
-      expect(sidebarElement.style.outline).to.equal('red solid 1px');
+      expect(sidebarElement.style.outline).to.equal('1px solid red');
       expect(sidebarElement.style.zIndex).to.equal('30');
       expect(backdropElement.style.backgroundColor).to.equal('rgb(3, 3, 3)');
     });

@@ -1172,7 +1172,7 @@ describes.realWin('friendly-iframe-embed', {amp: true}, (env) => {
 
         yield fie.enterFullOverlayMode();
 
-        expect(bodyElementMock.style.background).to.equal('transparent');
+        expect(bodyElementMock.style.background).to.equal('none');
         expect(bodyElementMock.style.position).to.equal('absolute');
         expect(bodyElementMock.style.width).to.equal(`${w}px`);
         expect(bodyElementMock.style.height).to.equal(`${h}px`);
