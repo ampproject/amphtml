@@ -379,6 +379,7 @@ function main() {
           '[options] <fileOrUrlOrMinus...>\n\n' +
           '  Validates the files or urls provided as arguments. If "-" is\n' +
           '  specified, reads from stdin instead.')
+      .allowExcessArguments()
       .option(
           '--validator_js <fileOrUrl>',
           'The Validator Javascript.\n' +

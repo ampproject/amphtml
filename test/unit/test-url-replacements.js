@@ -1513,7 +1513,6 @@ describes.sandboxed('UrlReplacements', {}, (env) => {
         const urlReplacements = Services.urlReplacementsForDoc(documentElement);
         allowConsoleError(() => {
           expect(() => {
-            /*eslint no-script-url: 0*/
             urlReplacements.expandUrlSync('javascript://example.com/?r=RANDOM');
           }).to.throw('invalid protocol');
         });

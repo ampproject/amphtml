@@ -1,8 +1,8 @@
 /**
  * Ensure comments in minified build output is minimal.
  *
- * @interface {babel.PluginPass}
- * @return {babel.PluginObj}
+ * @interface {import('@babel/core').PluginPass}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function () {
   return {

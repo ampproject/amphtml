@@ -127,12 +127,12 @@ function checkSourcemapMappings(sourcemapJson, map) {
   // Mapping related constants
   const expectedFirstLine = map.includes('mjs')
     ? {
-        file: 'src/polyfills/abort-controller.js',
-        code: 'class AbortController {',
+        file: 'src/core/data-structures/promise.js',
+        code: 'resolved;',
       }
     : {
-        file: 'node_modules/@babel/runtime/helpers/esm/createClass.js',
-        code: 'function _defineProperties(target, props) {',
+        file: 'node_modules/@babel/runtime/helpers/esm/typeof.js',
+        code: 'function _typeof(o) {',
       };
 
   if (firstLineFile != expectedFirstLine.file) {

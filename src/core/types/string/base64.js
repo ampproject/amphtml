@@ -64,7 +64,7 @@ export function base64UrlEncodeFromString(str) {
  */
 export function base64UrlDecodeFromString(str) {
   const bytes = base64UrlDecodeToBytes(str);
-  return utf8Decode(bytes);
+  return utf8Decode(/** @type {BufferSource} */ (bytes));
 }
 
 /**

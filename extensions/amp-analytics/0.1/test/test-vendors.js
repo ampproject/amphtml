@@ -8,7 +8,7 @@ import {
   mockWindowInterface,
 } from '#testing/helpers/service';
 
-import VENDOR_REQUESTS from './vendor-requests.json' assert {type: 'json'}; // lgtm[js/syntax-error]
+import VENDOR_REQUESTS from './vendor-requests.json' with {type: 'json'}; // lgtm[js/syntax-error]
 
 import {AmpAnalytics} from '../amp-analytics';
 import {AnalyticsConfig} from '../config';

@@ -6,7 +6,6 @@ const fastGlob = require('fast-glob');
 const header = require('connect-header');
 const minimist = require('minimist');
 const morgan = require('morgan');
-const open = require('open');
 const os = require('os');
 const path = require('path');
 const {
@@ -22,6 +21,7 @@ const {
 } = require('../server/typescript-compile');
 const {createCtrlcHandler} = require('../common/ctrlcHandler');
 const {cyan, green, red} = require('kleur/colors');
+const {default: open} = require('open');
 const {logServeMode, setServeMode} = require('../server/app-utils');
 const {log} = require('../common/logging');
 const {watchDebounceDelay} = require('./helpers');

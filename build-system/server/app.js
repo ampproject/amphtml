@@ -217,15 +217,15 @@ async function requestAmphtmlDocUrl(urlSuffix, protocol = 'https') {
  * integration tests. Using this to mock
  * out the recaptcha api.
  */
-app.get('/dist.3p/*/recaptcha.*html', recaptchaFrameRequestHandler);
+app.get(/^\/dist\.3p\/.*\/recaptcha\..*html$/, recaptchaFrameRequestHandler);
 app.use('/recaptcha', recaptchaRouter);
 
 // Deprecate usage of .min.html/.max.html
 app.get(
   [
-    '/examples/*.(min|max).html',
-    '/test/manual/*.(min|max).html',
-    '/test/fixtures/e2e/*/*.(min|max).html',
+    /^\/examples\/.*\.(min|max)\.html$/,
+    /^\/test\/manual\/.*\.(min|max)\.html$/,
+    /^\/test\/fixtures\/e2e\/.*\/.*\.(min|max)\.html$/,
   ],
   (req, res) => {
     const filePath = req.url;
@@ -557,73 +557,79 @@ async function proxyToAmpProxy(req, res, mode) {
 let itemCtr = 2;
 const doctype = '<!doctype html>\n';
 const liveListDocs = Object.create(null);
-app.use('/examples/live-list-update(-reverse)?.amp.html', (req, res, next) => {
-  const mode = SERVE_MODE;
-  let liveListDoc = liveListDocs[req.baseUrl];
-  if (mode != 'minified' && mode != 'default') {
-    // Only handle compile(prev min)/default (prev max) mode
-    next();
-    return;
-  }
-  // When we already have state in memory and user refreshes page, we flush
-  // the dom we maintain on the server.
-  if (!('amp_latest_update_time' in req.query) && liveListDoc) {
-    let outerHTML = liveListDoc.documentElement./*OK*/ outerHTML;
-    outerHTML = replaceUrls(mode, outerHTML);
-    res.send(`${doctype}${outerHTML}`);
-    return;
-  }
-  if (!liveListDoc) {
-    const liveListUpdateFullPath = `${pc.cwd()}${req.baseUrl}`;
-    logWithoutTimestamp('liveListUpdateFullPath', liveListUpdateFullPath);
-    const liveListFile = fs.readFileSync(liveListUpdateFullPath);
-    liveListDoc = liveListDocs[req.baseUrl] = new jsdom.JSDOM(
-      liveListFile
-    ).window.document;
-    liveListDoc.ctr = 0;
-  }
-  const liveList = liveListDoc.querySelector('#my-live-list');
-  const perPage = Number(liveList.getAttribute('data-max-items-per-page'));
-  const items = liveList.querySelector('[items]');
-  const pagination = liveListDoc.querySelector('#my-live-list [pagination]');
-  const item1 = liveList.querySelector('#list-item-1');
-  if (liveListDoc.ctr != 0) {
-    if (Math.random() < 0.8) {
-      // Always run a replace on the first item
-      liveListReplace(item1);
-
-      if (Math.random() < 0.5) {
-        liveListTombstone(liveList);
-      }
-
-      if (Math.random() < 0.8) {
-        liveListInsert(liveList, item1);
-      }
-      pagination.textContent = '';
-      const liveChildren = [].slice
-        .call(items.children)
-        .filter((x) => !x.hasAttribute('data-tombstone'));
-
-      const pageCount = Math.ceil(liveChildren.length / perPage);
-      const pageListItems = Array.apply(null, Array(pageCount))
-        .map((_, i) => `<li>${i + 1}</li>`)
-        .join('');
-      const newPagination =
-        '<nav aria-label="amp live list pagination">' +
-        `<ul class="pagination">${pageListItems}</ul>` +
-        '</nav>';
-      pagination./*OK*/ innerHTML = newPagination;
-    } else {
-      // Sometimes we want an empty response to simulate no changes.
-      res.send(`${doctype}<html></html>`);
+app.use(
+  [
+    '/examples/live-list-update.amp.html',
+    '/examples/live-list-update-reverse.amp.html',
+  ],
+  (req, res, next) => {
+    const mode = SERVE_MODE;
+    let liveListDoc = liveListDocs[req.baseUrl];
+    if (mode != 'minified' && mode != 'default') {
+      // Only handle compile(prev min)/default (prev max) mode
+      next();
       return;
     }
+    // When we already have state in memory and user refreshes page, we flush
+    // the dom we maintain on the server.
+    if (!('amp_latest_update_time' in req.query) && liveListDoc) {
+      let outerHTML = liveListDoc.documentElement./*OK*/ outerHTML;
+      outerHTML = replaceUrls(mode, outerHTML);
+      res.send(`${doctype}${outerHTML}`);
+      return;
+    }
+    if (!liveListDoc) {
+      const liveListUpdateFullPath = `${pc.cwd()}${req.baseUrl}`;
+      logWithoutTimestamp('liveListUpdateFullPath', liveListUpdateFullPath);
+      const liveListFile = fs.readFileSync(liveListUpdateFullPath);
+      liveListDoc = liveListDocs[req.baseUrl] = new jsdom.JSDOM(
+        liveListFile
+      ).window.document;
+      liveListDoc.ctr = 0;
+    }
+    const liveList = liveListDoc.querySelector('#my-live-list');
+    const perPage = Number(liveList.getAttribute('data-max-items-per-page'));
+    const items = liveList.querySelector('[items]');
+    const pagination = liveListDoc.querySelector('#my-live-list [pagination]');
+    const item1 = liveList.querySelector('#list-item-1');
+    if (liveListDoc.ctr != 0) {
+      if (Math.random() < 0.8) {
+        // Always run a replace on the first item
+        liveListReplace(item1);
+
+        if (Math.random() < 0.5) {
+          liveListTombstone(liveList);
+        }
+
+        if (Math.random() < 0.8) {
+          liveListInsert(liveList, item1);
+        }
+        pagination.textContent = '';
+        const liveChildren = [].slice
+          .call(items.children)
+          .filter((x) => !x.hasAttribute('data-tombstone'));
+
+        const pageCount = Math.ceil(liveChildren.length / perPage);
+        const pageListItems = Array.apply(null, Array(pageCount))
+          .map((_, i) => `<li>${i + 1}</li>`)
+          .join('');
+        const newPagination =
+          '<nav aria-label="amp live list pagination">' +
+          `<ul class="pagination">${pageListItems}</ul>` +
+          '</nav>';
+        pagination./*OK*/ innerHTML = newPagination;
+      } else {
+        // Sometimes we want an empty response to simulate no changes.
+        res.send(`${doctype}<html></html>`);
+        return;
+      }
+    }
+    let outerHTML = liveListDoc.documentElement./*OK*/ outerHTML;
+    outerHTML = replaceUrls(mode, outerHTML);
+    liveListDoc.ctr++;
+    res.send(`${doctype}${outerHTML}`);
   }
-  let outerHTML = liveListDoc.documentElement./*OK*/ outerHTML;
-  outerHTML = replaceUrls(mode, outerHTML);
-  liveListDoc.ctr++;
-  res.send(`${doctype}${outerHTML}`);
-});
+);
 
 /**
  * @param {Element} item
@@ -783,7 +789,10 @@ function getLiveBlogItemWithBindAttributes() {
 }
 
 app.use(
-  '/examples/live-blog(-non-floating-button)?.amp.html',
+  [
+    '/examples/live-blog.amp.html',
+    '/examples/live-blog-non-floating-button.amp.html',
+  ],
   (req, res, next) => {
     if ('amp_latest_update_time' in req.query) {
       res.setHeader('Content-Type', 'text/html');
@@ -896,7 +905,7 @@ app.use('/proxy/', (req, res) => proxyToAmpProxy(req, res, SERVE_MODE));
 // Nest the response in an iframe.
 // Example:
 // http://localhost:8000/iframe/examples/ads.amp.html
-app.get('/iframe/*', (req, res) => {
+app.get(/^\/iframe\/.*$/, (req, res) => {
   // Returns an html blob with an iframe pointing to the url after /iframe/.
   res.send(`<!doctype html>
           <html style="width:100%; height:100%;">
@@ -908,7 +917,7 @@ app.get('/iframe/*', (req, res) => {
           </html>`);
 });
 
-app.get('/a4a_template/*', (req, res) => {
+app.get(/^\/a4a_template\/.*$/, (req, res) => {
   cors.assertCors(req, res, ['GET']);
   const match = /^\/a4a_template\/([a-z-]+)\/(\d+)$/.exec(req.path);
   if (!match) {
@@ -950,7 +959,7 @@ app.get('/iframe-echo-message', (req, res) => {
           echoMessage(event.data);
         });
         function echoMessage(message) {
-          parent.postMessage(message, '*');
+          parent./*OK*/ postMessage(message, '*');
         }
         </script>
         </body>
@@ -968,15 +977,18 @@ app.get('/iframe-echo-message', (req, res) => {
  * <script async custom-element="amp-form"
  *    src="https://cdn.ampproject.org/v0/amp-form-0.1.js?sleep=5"></script>
  */
-app.use(['/dist/v0/amp-*.(m?js)', '/dist/amp*.(m?js)'], (req, _res, next) => {
-  const sleep = parseInt(req.query.sleep || 0, 10) * 1000;
-  setTimeout(next, sleep);
-});
+app.use(
+  [/^\/dist\/v0\/amp-.*\.m?js$/, /^\/dist\/amp.*\.m?js$/],
+  (req, _res, next) => {
+    const sleep = parseInt(req.query.sleep || 0, 10) * 1000;
+    setTimeout(next, sleep);
+  }
+);
 
 /**
  * Disable caching for extensions if the --no_caching_extensions flag is used.
  */
-app.get(['/dist/v0/amp-*.(m?js)'], (_req, res, next) => {
+app.get([/^\/dist\/v0\/amp-.*\.m?js$/], (_req, res, next) => {
   if (argv.no_caching_extensions) {
     res.header('Cache-Control', 'no-store');
   }
@@ -990,10 +1002,10 @@ app.get('/test/manual/amp-video.amp.html', runVideoTestBench);
 
 app.get(
   [
-    '/examples/(**/)?*.html',
-    '/test/manual/(**/)?*.html',
-    '/test/fixtures/e2e/(**/)?*.html',
-    '/test/fixtures/performance/(**/)?*.html',
+    /^\/examples\/.*\.html$/,
+    /^\/test\/manual\/.*\.html$/,
+    /^\/test\/fixtures\/e2e\/.*\.html$/,
+    /^\/test\/fixtures\/performance\/.*\.html$/,
   ],
   (req, res, next) => {
     const filePath = req.path;
@@ -1329,7 +1341,7 @@ app.use('/subscription/register', (req, res) => {
   //
   // For demo purposes, just save this in memory.
   // Production systems should persist this.
-  meteringStateStore[req.body.ampReaderId] = {
+  meteringStateStore[req.body?.ampReaderId] = {
     id: meteringStateId,
     standardAttributes: {
       // eslint-disable-next-line local/camelcase
@@ -1341,13 +1353,13 @@ app.use('/subscription/register', (req, res) => {
 
   res.json({
     metering: {
-      state: meteringStateStore[req.body.ampReaderId],
+      state: meteringStateStore[req.body?.ampReaderId],
     },
   });
 });
 
 // Simulated adzerk ad server and AMP cache CDN.
-app.get('/adzerk/*', (req, res) => {
+app.get(/^\/adzerk\/.*$/, (req, res) => {
   cors.assertCors(req, res, ['GET'], ['AMP-template-amp-creative']);
   const match = /\/(\d+)/.exec(req.path);
   if (!match || !match[1]) {
@@ -1371,7 +1383,7 @@ app.get('/adzerk/*', (req, res) => {
     });
 });
 
-app.get('/dist/*.mjs', (req, res, next) => {
+app.get(/^\/dist\/.*\.mjs$/, (req, res, next) => {
   // Allow CORS access control explicitly for mjs files
   cors.enableCors(req, res);
   next();
@@ -1381,7 +1393,7 @@ app.get('/dist/*.mjs', (req, res, next) => {
  * Serve extension scripts and their source maps.
  */
 app.get(
-  ['/dist/rtv/*/v0/*.(m?js)', '/dist/rtv/*/v0/*.(m?js).map'],
+  [/^\/dist\/rtv\/.*\/v0\/.*\.m?js$/, /^\/dist\/rtv\/.*\/v0\/.*\.m?js\.map$/],
   async (req, res, next) => {
     const mode = SERVE_MODE;
     const fileName = path.basename(req.path).replace('.max.', '.');
@@ -1404,7 +1416,7 @@ app.get(
  * We need to make sure we only handle the amp-story requests since this
  * can affect other tests with json requests.
  */
-app.get('/dist/rtv/*/v0/amp-story*.json', async (req, _res, next) => {
+app.get(/^\/dist\/rtv\/.*\/v0\/amp-story.*\.json$/, async (req, _res, next) => {
   const fileName = path.basename(req.path);
   let filePath = 'https://cdn.ampproject.org/v0/' + fileName;
   filePath = replaceUrls(SERVE_MODE, filePath);
@@ -1422,7 +1434,7 @@ if (argv.coverage === 'live') {
     res.end(`${ampJs};
 window.addEventListener('beforeunload', (evt) => {
   const COV_REPORT_URL = 'http://localhost:${TEST_SERVER_PORT}/coverage/client';
-  console.info('POSTing code coverage to', COV_REPORT_URL);
+  console/*OK*/ .info('POSTing code coverage to', COV_REPORT_URL);
 
   const xhr = new XMLHttpRequest();
   xhr.open('POST', COV_REPORT_URL, true);
@@ -1436,7 +1448,7 @@ window.addEventListener('beforeunload', (evt) => {
   });
 }
 
-app.get('/dist/ww.(m?js)', async (req, res, next) => {
+app.get(/^\/dist\/ww\.m?js$/, async (req, res, next) => {
   // Special case for entry point script url. Use minified for testing
   const mode = SERVE_MODE;
   const fileName = path.basename(req.path);
@@ -1449,12 +1461,12 @@ app.get('/dist/ww.(m?js)', async (req, res, next) => {
   next();
 });
 
-app.get('/dist/iframe-transport-client-lib.(m?js)', (req, _res, next) => {
+app.get(/^\/dist\/iframe-transport-client-lib\.m?js$/, (req, _res, next) => {
   req.url = req.url.replace(/dist/, 'dist.3p/current');
   next();
 });
 
-app.get('/dist/amp-inabox-host.(m?js)', (req, _res, next) => {
+app.get(/^\/dist\/amp-inabox-host\.m?js$/, (req, _res, next) => {
   const mode = SERVE_MODE;
   if (mode != 'default') {
     req.url = req.url.replace('amp-inabox-host', 'amp4ads-host-v0');
@@ -1584,7 +1596,10 @@ function decryptDocumentKey(encryptedDocumentKey) {
 
 // serve local vendor config JSON files
 app.use(
-  '(/dist)?/rtv/*/v0/analytics-vendors/:vendor.json',
+  [
+    '/dist/rtv/*splat/v0/analytics-vendors/:vendor.json',
+    '/rtv/*splat/v0/analytics-vendors/:vendor.json',
+  ],
   async (req, res) => {
     const {vendor} = req.params;
     const serveMode = SERVE_MODE;

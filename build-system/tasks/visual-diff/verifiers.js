@@ -6,7 +6,8 @@ const {sleep} = require('./helpers');
 const {VisibilityDef} = require('./types');
 
 const CSS_SELECTOR_RETRY_MS = 200;
-const CSS_SELECTOR_TIMEOUT_MS = 10000;
+// Allows pages like amp-story-subscriptions (5s + 5s auto-advance) headroom under Puppeteer 26.
+const CSS_SELECTOR_TIMEOUT_MS = 15000;
 
 /** @typedef {import('puppeteer-core')} puppeteer */
 /** @typedef {import('puppeteer-core').Page} puppeteer.Page */

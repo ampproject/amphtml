@@ -111,8 +111,8 @@ function createShadowRootPolyfill(hostElement) {
   hostElement.appendChild(hostStyle);
 
   // Shadow root.
-  const shadowRoot /** @type {!ShadowRoot} */ =
-    // Cast to ShadowRoot even though it is an Element
+  const shadowRoot =
+    /** @type {!ShadowRoot} */ // Cast to ShadowRoot even though it is an Element
     // TODO(@dvoytenko) Consider to switch to a type union instead.
     /** @type {?}  */ (doc.createElement('i-amphtml-shadow-root'));
   hostElement.appendChild(shadowRoot);

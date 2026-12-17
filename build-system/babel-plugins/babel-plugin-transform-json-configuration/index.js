@@ -1,9 +1,9 @@
 // @ts-nocheck
 
 /**
- * @interface {babel.PluginPass}
- * @param {babel} babel
- * @return {babel.PluginObj}
+ * @interface {import('@babel/core').PluginPass}
+ * @param {import('@babel/core')} babel
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function ({template, types: t}) {
   /**

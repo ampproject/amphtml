@@ -11,22 +11,24 @@
 // const mode = getMode();
 // isTest(getMode());
 // obj[getMode()];
-module.exports = function (context) {
-  return {
-    'CallExpression[callee.name=getMode]': function (node) {
-      if (
-        node.parent.type === 'MemberExpression' &&
-        node.parent.object === node
-      ) {
-        return;
-      }
+module.exports = {
+  create(context) {
+    return {
+      'CallExpression[callee.name=getMode]': function (node) {
+        if (
+          node.parent.type === 'MemberExpression' &&
+          node.parent.object === node
+        ) {
+          return;
+        }
 
-      context.report({
-        node,
-        message:
-          'Do not re-alias getMode or its return value so it can be ' +
-          "DCE'd. Use explicitly like `getMode().localDev` instead.",
-      });
-    },
-  };
+        context.report({
+          node,
+          message:
+            'Do not re-alias getMode or its return value so it can be ' +
+            "DCE'd. Use explicitly like `getMode().localDev` instead.",
+        });
+      },
+    };
+  },
 };

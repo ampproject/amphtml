@@ -263,7 +263,7 @@ describes.sandboxed('Linker', {}, (env) => {
           expectAsyncConsoleError(TAG + ' ' + test.errorMsg);
         }
         if (test.currentTime) {
-          env.sandbox.useFakeTimers(test.currentTime);
+          env.sandbox.clock.setSystemTime(test.currentTime);
         }
         expect(parseLinker(test.value)).to.deep.equal(test.output);
       });

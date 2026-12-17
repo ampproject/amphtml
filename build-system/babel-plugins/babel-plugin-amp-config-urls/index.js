@@ -23,7 +23,7 @@ function relativeModule(fromFilename, toModule) {
 
 /**
  * @param {import('@babel/core')} babel
- * @return {import('@babel/core').PluginObj}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel) {
   let importSourceRelative;

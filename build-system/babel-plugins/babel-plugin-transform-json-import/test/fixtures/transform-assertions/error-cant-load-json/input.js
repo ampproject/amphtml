@@ -1,2 +1,2 @@
-import json from './404.json' assert { type: 'json' };
+import json from './404.json' with { type: 'json' };
 

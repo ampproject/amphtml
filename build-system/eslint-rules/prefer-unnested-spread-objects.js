@@ -31,7 +31,7 @@ module.exports = {
   },
 
   create(context) {
-    const sourceCode = context.getSourceCode();
+    const {sourceCode} = context;
     const spreadElement =
       ':matches(ObjectExpression > ExperimentalSpreadProperty, ObjectExpression > SpreadElement)';
 

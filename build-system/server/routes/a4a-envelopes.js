@@ -27,7 +27,7 @@ app.use(['/inabox', '/inabox-mraid'], async (req, res) => {
 // Examples:
 // http://localhost:8000/inabox-friendly/examples/animations.amp.html
 // http://localhost:8000/inabox-friendly/proxy/s/www.washingtonpost.com/amphtml/news/post-politics/wp/2016/02/21/bernie-sanders-says-lower-turnout-contributed-to-his-nevada-loss-to-hillary-clinton/
-app.use('/inabox-(friendly|safeframe)', async (req, res) => {
+app.use(['/inabox-friendly', '/inabox-safeframe'], async (req, res) => {
   const templatePath = '/build-system/server/server-inabox-template.html';
   try {
     let template = await fs.promises.readFile(
@@ -64,7 +64,7 @@ app.use('/inabox-(friendly|safeframe)', async (req, res) => {
 // Examples:
 // http://localhost:8000/a4a[-3p]/examples/animations.amp.html
 // http://localhost:8000/a4a[-3p]/proxy/s/www.washingtonpost.com/amphtml/news/post-politics/wp/2016/02/21/bernie-sanders-says-lower-turnout-contributed-to-his-nevada-loss-to-hillary-clinton/
-app.use('/a4a(|-3p)/', async (req, res) => {
+app.use(['/a4a', '/a4a-3p'], async (req, res) => {
   const force3p = req.baseUrl.startsWith('/a4a-3p');
   const templatePath = '/build-system/server/server-a4a-template.html';
   const url = getInaboxUrl(req);

@@ -39,7 +39,7 @@ export default {
   },
 };
 
-export const _default = (args) => {
+const DatePickerWithControls = (args) => {
   const datePickerRef = useRef();
   return (
     <BentoDatePicker ref={datePickerRef} {...args}>
@@ -52,6 +52,8 @@ export const _default = (args) => {
     </BentoDatePicker>
   );
 };
+
+export const _default = (args) => <DatePickerWithControls {...args} />;
 
 export const WithRangeInput = (args) => {
   return (

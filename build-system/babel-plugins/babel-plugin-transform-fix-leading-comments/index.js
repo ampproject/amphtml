@@ -3,8 +3,8 @@
  * next sibling. This is because JSDoc comments (which should be on the next
  * statement) get erroneously assigned as trailing comments of this statement.
  *
- * @interface {babel.PluginPass}
- * @return {babel.PluginObj}
+ * @interface {import('@babel/core').PluginPass}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function () {
   return {
@@ -21,7 +21,7 @@ module.exports = function () {
         }
 
         // Babel NodePath definition is missing getNextSibling
-        const next = /** @type {babel.NodePath}*/ (
+        const next = /** @type {import('@babel/core').NodePath} */ (
           /** @type {*} */ (path).getNextSibling()
         );
         if (!next) {

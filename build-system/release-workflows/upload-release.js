@@ -193,6 +193,8 @@ async function uploadFiles_() {
       secretAccessKey,
     },
     maxAttempts: 7,
+    // Cloudflare R2 rejects aws-chunked CRC32 streaming checksum trailers added by default in SDK >=3.729.
+    requestChecksumCalculation: 'WHEN_REQUIRED',
   });
 
   let totalFiles = 0;

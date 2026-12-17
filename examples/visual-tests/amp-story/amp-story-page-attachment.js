@@ -193,7 +193,8 @@ module.exports = {
 
     // Open the page attachment.
     await page.waitForSelector(
-      `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`
+      `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`,
+      {visible: true}
     );
     await page.tap(
       `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`
@@ -263,7 +264,8 @@ module.exports = {
 
     // Open the page attachment.
     await page.waitForSelector(
-      `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`
+      `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`,
+      {visible: true}
     );
     await page.tap(
       `amp-story-page#${pageID} .i-amphtml-story-inline-page-attachment-chip`

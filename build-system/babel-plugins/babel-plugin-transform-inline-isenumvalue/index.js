@@ -24,22 +24,22 @@ module.exports = function (babel) {
   const fileEnumCache = new Map();
 
   /**
-   * @type {!Map<babel.types.Node, !EvaluationDef>}
+   * @type {!Map<import('@babel/core').types.Node, !EvaluationDef>}
    */
   const nodeEnumCache = new Map();
 
   /**
-   * @type {!Map<*, !babel.types.Identifier>}
+   * @type {!Map<*, !import('@babel/core').types.Identifier>}
    */
   const isEnumValueCache = new Map();
 
   /**
-   * @type {!Map<*, !babel.types.Identifier>}
+   * @type {!Map<*, !import('@babel/core').types.Identifier>}
    */
   const enumValuesCache = new Map();
 
   /**
-   * @param {babel.NodePath<babel.types.ImportSpecifier>} specifier
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.ImportSpecifier>} specifier
    * @param {string} filename
    * @return {EvaluationDef}
    */
@@ -98,7 +98,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath} path
+   * @param {import('@babel/core').NodePath} path
    * @return {!EvaluationDef}
    */
   function resolveLocal(path) {
@@ -113,7 +113,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath} path
+   * @param {import('@babel/core').NodePath} path
    * @param {string} filename
    * @return {!EvaluationDef}
    */
@@ -137,10 +137,13 @@ module.exports = function (babel) {
     if (bindingPath.isImportSpecifier()) {
       evaluated = resolveImportedEnum(bindingPath, filename);
     } else if (bindingPath.isVariableDeclarator()) {
-      evaluated = {
-        name: path.node.name,
-        ...bindingPath.get('init').evaluate(),
-      };
+      const init = bindingPath.get('init');
+      if (init.isExpression()) {
+        evaluated = {
+          name: path.node.name,
+          ...init.evaluate(),
+        };
+      }
     }
 
     nodeEnumCache.set(bindingPath.node, evaluated);
@@ -148,7 +151,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {!babel.NodePath<babel.types.CallExpression>} path
+   * @param {!import('@babel/core').NodePath<import('@babel/core').types.CallExpression>} path
    * @param {string} filename
    */
   function inlineIsEnumValue(path, filename) {
@@ -190,7 +193,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {!babel.NodePath<babel.types.CallExpression>} path
+   * @param {!import('@babel/core').NodePath<import('@babel/core').types.CallExpression>} path
    * @param {string} filename
    */
   function inlineEnumValues(path, filename) {
@@ -218,9 +221,9 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath} path
-   * @param {babel.types.Identifier} id
-   * @param {babel.types.Expression} node
+   * @param {import('@babel/core').NodePath} path
+   * @param {import('@babel/core').types.Identifier} id
+   * @param {import('@babel/core').types.Expression} node
    */
   function pushIntoProgramScope(path, id, node) {
     const program = path.find((path) => path.isProgram());

@@ -22,7 +22,7 @@ module.exports = {
   },
 
   create(context) {
-    const sourceCode = context.getSourceCode();
+    const {sourceCode} = context;
 
     return {
       'CallExpression[callee.object.name="Object"][callee.property.name="assign"]':

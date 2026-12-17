@@ -27,7 +27,7 @@ module.exports = function (babel) {
 
   /**
    * @param {object} replacements
-   * @return {babel.types.Statement}
+   * @return {import('@babel/core').types.Statement}
    */
   function buildWrapper(replacements) {
     if (!wrapperTemplate) {
@@ -43,8 +43,8 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath<import('@babel/types').Program>} path
-   * @param {babel.types.Statement} wrapper
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.Program>} path
+   * @param {import('@babel/core').types.Statement} wrapper
    */
   function injectWrapper(path, wrapper) {
     const {body, directives} = path.node;
@@ -72,11 +72,15 @@ module.exports = function (babel) {
           if (!isModule(path)) {
             throw new Error();
           }
-          const loose = true;
-          const noInterop = true;
+          const constantReexports = true;
           const {headers, meta} = rewriteModuleStatementsAndPrepareHeader(
             path,
-            {loose, noInterop}
+            {
+              constantReexports,
+              enumerableModuleMeta: true,
+              filename: state.filename,
+              importInterop: 'none',
+            }
           );
 
           const filename = relative(process.cwd(), state.filename);
@@ -94,7 +98,7 @@ module.exports = function (babel) {
             );
             callbackArgs.push(t.identifier(metadata.name));
             headers.push(
-              ...buildNamespaceInitStatements(meta, metadata, loose)
+              ...buildNamespaceInitStatements(meta, metadata, constantReexports)
             );
           }
           if (importNames.length < 1) {

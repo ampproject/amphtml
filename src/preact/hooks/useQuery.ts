@@ -30,10 +30,7 @@ type InitialState<TData> = {
 };
 
 export type QueryState<TData = unknown> =
-  | SuccessState<TData>
-  | ErrorState
-  | LoadingState<TData>
-  | InitialState<TData>;
+  SuccessState<TData> | ErrorState | LoadingState<TData> | InitialState<TData>;
 
 export type QueryConfig<TData = unknown> = {
   initialData: TData;

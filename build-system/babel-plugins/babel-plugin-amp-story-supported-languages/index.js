@@ -14,9 +14,9 @@ const AMP_STORY_SUPPORTED_LANGUAGES = fastGlob.sync(LOCALES_DIR).map((x) => {
  */
 
 /**
- * @interface {babel.PluginPass}
- * @param {babel} babel
- * @return {babel.PluginObj}
+ * @interface {import('@babel/core').PluginPass}
+ * @param {import('@babel/core')} babel
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function ({types: t}) {
   return {

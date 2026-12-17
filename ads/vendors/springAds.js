@@ -14,7 +14,10 @@ const registerSlot = (slot) => {
   context.master.availableSlots[slot.slotName] = slot;
 };
 
-// eslint-disable-next-line require-jsdoc
+/**
+ * @param {!Window} global
+ * @param {!Object} data
+ */
 export function springAds(global, data) {
   computeInMasterFrame(
     global,

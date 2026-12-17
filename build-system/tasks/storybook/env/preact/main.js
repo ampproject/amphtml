@@ -8,11 +8,7 @@ module.exports = {
     `${rootDir}/src/**/storybook/!(*.amp).js`,
     `${rootDir}/extensions/**/*.*/storybook/!(*.amp).js`,
   ],
-  addons: [
-    '@storybook/addon-a11y',
-    '@storybook/addon-viewport/register',
-    '@storybook/addon-controls/register',
-  ],
+  addons: ['@storybook/addon-a11y'],
   webpackFinal: async (config) => {
     // Disable entry point size warnings.
     config.performance.hints = false;

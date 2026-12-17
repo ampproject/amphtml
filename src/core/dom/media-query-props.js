@@ -164,16 +164,14 @@ function parseMediaQueryListExpr(win, exprString) {
             div--;
             for (; div >= 0; div--) {
               const c = part.charAt(div);
-              if (
-                !(
-                  c == '%' ||
-                  c == '-' ||
-                  c == '_' ||
-                  (c >= 'a' && c <= 'z') ||
-                  (c >= 'A' && c <= 'Z') ||
-                  (c >= '0' && c <= '9')
-                )
-              ) {
+              if (!(
+                c == '%' ||
+                c == '-' ||
+                c == '_' ||
+                (c >= 'a' && c <= 'z') ||
+                (c >= 'A' && c <= 'Z') ||
+                (c >= '0' && c <= '9')
+              )) {
                 break;
               }
             }
@@ -189,15 +187,13 @@ function parseMediaQueryListExpr(win, exprString) {
           div = part.length - 2;
           for (; div >= 0; div--) {
             const c = part.charAt(div);
-            if (
-              !(
-                c == '%' ||
-                c == '.' ||
-                (c >= 'a' && c <= 'z') ||
-                (c >= 'A' && c <= 'Z') ||
-                (c >= '0' && c <= '9')
-              )
-            ) {
+            if (!(
+              c == '%' ||
+              c == '.' ||
+              (c >= 'a' && c <= 'z') ||
+              (c >= 'A' && c <= 'Z') ||
+              (c >= '0' && c <= '9')
+            )) {
               break;
             }
           }

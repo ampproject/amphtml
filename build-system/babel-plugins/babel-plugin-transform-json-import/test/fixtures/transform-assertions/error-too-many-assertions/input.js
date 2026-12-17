@@ -1,2 +1,2 @@
-import json from './options.json' assert { type: 'json', more: 'other' };
+import json from './options.json' with { type: 'json', more: 'other' };
 

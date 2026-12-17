@@ -226,8 +226,7 @@ const targetMatchers = {
     }
     return (
       file.startsWith('build-system/eslint-rules') ||
-      file.endsWith('.eslintrc.js') ||
-      file == '.eslintignore' ||
+      file == 'eslint.config.js' ||
       file == '.prettierrc' ||
       file == '.prettierignore' ||
       file == 'build-system/test-configs/forbidden-terms.js' ||

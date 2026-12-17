@@ -173,7 +173,7 @@ describes.repeated(
         );
         template.compileCallback();
         const result = template.render({
-          value: /*eslint no-script-url: 0*/ 'javascript:alert();',
+          value: 'javascript:alert();',
         });
         expect(result.innerHTML).to.equal('value = <a target="_top">abc</a>');
       });
@@ -196,7 +196,7 @@ describes.repeated(
         template.compileCallback();
         const result = template.render({
           value: 'myid',
-          invalidValue: /*eslint no-script-url: 0*/ 'javascript:alert();',
+          invalidValue: 'javascript:alert();',
         });
         expect(result.innerHTML).to.equal(
           'value = ' +
@@ -213,7 +213,7 @@ describes.repeated(
         template.compileCallback();
         const result = template.render({
           value: 'myid',
-          invalidValue: /*eslint no-script-url: 0*/ 'javascript:alert();',
+          invalidValue: 'javascript:alert();',
         });
         expect(result.innerHTML).to.equal('value = <input value="myid">');
       });

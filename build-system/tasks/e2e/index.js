@@ -37,7 +37,9 @@ const COV_OUTPUT_HTML = path.resolve(COV_OUTPUT_DIR, 'lcov-report/index.html');
  * @return {!Promise<void>}
  */
 async function setUpTesting_() {
-  require('@babel/register')({caller: {name: 'test'}});
+  require('@babel/register').default(
+    /** @type {*} */ ({caller: {name: 'test'}})
+  );
   const {describes} = require('./helper');
   describes.configure({
     browsers: argv.browsers,

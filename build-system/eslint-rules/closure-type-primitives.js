@@ -17,22 +17,25 @@ let EslintNodeDef;
  */
 let ClosureCommentDef;
 
-module.exports = function (context) {
-  const sourceCode = context.getSourceCode();
+module.exports = {
+  meta: {
+    fixable: 'code',
+  },
 
-  return {
-    meta: {
-      fixable: 'code',
-    },
-    Program: function () {
-      const comments = /** @type {!Array<!EslintNodeDef>} */ (
-        sourceCode.getAllComments()
-      );
-      comments
-        .map((node) => parseClosureComments(context, node))
-        .forEach((comment) => checkClosureComments(context, comment));
-    },
-  };
+  create(context) {
+    const {sourceCode} = context;
+
+    return {
+      Program: function () {
+        const comments = /** @type {!Array<!EslintNodeDef>} */ (
+          sourceCode.getAllComments()
+        );
+        comments
+          .map((node) => parseClosureComments(context, node))
+          .forEach((comment) => checkClosureComments(context, comment));
+      },
+    };
+  },
 };
 
 /**

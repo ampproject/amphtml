@@ -64,7 +64,7 @@ function getEsbuildBabelPlugin(
     const promise = babel
       .transformAsync(contents, babelOptions)
       .then((result) => {
-        const {code, map} = /** @type {!babel.BabelFileResult} */ (result);
+        const {code, map} = /** @type {!babel.FileResult} */ (result);
         return {filename, code: code || '', map};
       });
 
@@ -93,7 +93,7 @@ function getEsbuildBabelPlugin(
         async (file) => {
           const filename = file.path;
           const babelOptions = /** @type {*} */ (
-            babel.loadOptions({caller: {name: callerName}, filename}) || {}
+            babel.loadOptionsSync({caller: {name: callerName}, filename}) || {}
           );
           babelOptions.sourceMaps = true;
           if (plugins) {
@@ -152,8 +152,13 @@ function getEsbuildBabelPlugin(
             const file = path.join(root, f);
             const map = babelMaps.get(file);
             if (!map) {
-              if (file.includes(nodeMods) || file.endsWith('.json')) {
-                // Excuse node_modules and JSON files since they may have been
+              if (
+                file.includes(nodeMods) ||
+                file.endsWith('.json') ||
+                /^https?:\/\//.test(f)
+              ) {
+                // Excuse node_modules, JSON files, and remote sourcemap URLs
+                // (e.g. from third-party packages) since they may have been
                 // marked external (and so not processed by babel).
                 return null;
               }
@@ -220,8 +225,10 @@ function replaceOutputFile(outputFiles, original, text) {
 const CJS_TRANSFORMS = new Set([
   'transform-modules-commonjs',
   'proposal-dynamic-import',
+  'transform-dynamic-import',
   'syntax-dynamic-import',
   'proposal-export-namespace-from',
+  'transform-export-namespace-from',
   'syntax-export-namespace-from',
 ]);
 

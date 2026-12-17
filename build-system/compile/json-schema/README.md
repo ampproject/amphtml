@@ -16,10 +16,10 @@ A file may import a [JSON Schema](https://json-schema.org/) validation function 
 
 ### `source.js`
 
-Import a function from a JSON Schema file, using `assert { type: 'json-schema' }`:
+Import a function from a JSON Schema file, using `with { type: 'json-schema' }`:
 
 ```js
-import validateProduct from './product.schema.json' assert { type: 'json-schema' };
+import validateProduct from './product.schema.json' with { type: 'json-schema' };
 
 validateProduct({foo: "bar"}); // invalid, returns errrors
 ```

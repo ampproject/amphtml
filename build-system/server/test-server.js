@@ -45,9 +45,10 @@ app.use('/status/500', function (_req, res) {
 });
 
 app.use('/cookies/set', function (req, res) {
-  delete req.query.__amp_source_origin;
   for (const name in req.query) {
-    res./*OK*/ cookie(name, req.query[name]);
+    if (name !== '__amp_source_origin') {
+      res./*OK*/ cookie(name, req.query[name]);
+    }
   }
   res.json({
     cookies: req.cookies || {},
@@ -55,30 +56,28 @@ app.use('/cookies/set', function (req, res) {
 });
 
 app.use('/response-headers', function (req, res) {
-  delete req.query.__amp_source_origin;
   for (const name in req.query) {
-    res.setHeader(name, req.query[name]);
+    if (name !== '__amp_source_origin') {
+      res.setHeader(name, req.query[name]);
+    }
   }
   res.json({});
 });
 
 app.use('/post', function (req, res) {
-  delete req.query.__amp_source_origin;
   res.json({
     json: req.body,
   });
 });
 
-app.use('/form/post/success', function (req, res) {
-  delete req.query.__amp_source_origin;
+app.use('/form/post/success', function (_req, res) {
   res.json({
     name: 'John Miller',
     interests: [{title: 'Football'}, {title: 'Basketball'}, {title: 'Writing'}],
   });
 });
 
-app.use('/form/post/error', function (req, res) {
-  delete req.query.__amp_source_origin;
+app.use('/form/post/error', function (_req, res) {
   res.status(500).json({
     error: 'alreadySubscribed',
     name: 'John Miller',
@@ -87,7 +86,6 @@ app.use('/form/post/error', function (req, res) {
 });
 
 app.use('/form/post', function (req, res) {
-  delete req.query.__amp_source_origin;
   res.json({
     json: req.body,
   });

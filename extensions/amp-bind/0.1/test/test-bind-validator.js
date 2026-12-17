@@ -131,43 +131,18 @@ describes.sandboxed('BindValidator (allowUrlProperties=true)', {}, () => {
           /* eslint no-script-url: 0 */ 'javascript:alert(1)'
         )
       ).to.be.false;
-      expect(
-        val.isResultValid(
-          'A',
-          'href',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('A', 'href', 'javascript:alert(1)\n;')).to.be
+        .false;
 
-      expect(
-        val.isResultValid(
-          'SOURCE',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)'
-        )
-      ).to.be.false;
-      expect(
-        val.isResultValid(
-          'SOURCE',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('SOURCE', 'src', 'javascript:alert(1)')).to.be
+        .false;
+      expect(val.isResultValid('SOURCE', 'src', 'javascript:alert(1)\n;')).to.be
+        .false;
 
-      expect(
-        val.isResultValid(
-          'TRACK',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)'
-        )
-      ).to.be.false;
-      expect(
-        val.isResultValid(
-          'TRACK',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('TRACK', 'src', 'javascript:alert(1)')).to.be
+        .false;
+      expect(val.isResultValid('TRACK', 'src', 'javascript:alert(1)\n;')).to.be
+        .false;
     });
 
     it('should NOT allow unsupported <input> "type" values', () => {
@@ -199,13 +174,8 @@ describes.sandboxed('BindValidator (allowUrlProperties=true)', {}, () => {
 
       expect(val.isResultValid('AMP-IMG', 'src', 'http://foo.com/bar.jpg')).to
         .be.true;
-      expect(
-        val.isResultValid(
-          'AMP-IMG',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('AMP-IMG', 'src', 'javascript:alert(1)\n;')).to
+        .be.false;
       expect(val.isResultValid('AMP-IMG', 'src', '?__amp_source_origin=foo')).to
         .be.false;
 
@@ -216,13 +186,8 @@ describes.sandboxed('BindValidator (allowUrlProperties=true)', {}, () => {
           'http://a.com/b.jpg 1x, http://c.com/d.jpg 2x'
         )
       ).to.be.true;
-      expect(
-        val.isResultValid(
-          'AMP-IMG',
-          'srcset',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1);'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('AMP-IMG', 'srcset', 'javascript:alert(1);')).to
+        .be.false;
       expect(
         val.isResultValid(
           'AMP-IMG',
@@ -271,24 +236,14 @@ describes.sandboxed('BindValidator (allowUrlProperties=true)', {}, () => {
         .to.be.true;
       expect(val.isResultValid('AMP-VIDEO', 'src', 'http://foo.com/bar.mp4')).to
         .be.false;
-      expect(
-        val.isResultValid(
-          'AMP-VIDEO',
-          'src',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('AMP-VIDEO', 'src', 'javascript:alert(1)\n;')).to
+        .be.false;
     });
 
     it('should support (svg) image', () => {
       expect(val.canBind('IMAGE', 'xlink:href')).to.be.true;
-      expect(
-        val.isResultValid(
-          'IMAGE',
-          'xlink:href',
-          /* eslint no-script-url: 0 */ 'javascript:alert(1)\n;'
-        )
-      ).to.be.false;
+      expect(val.isResultValid('IMAGE', 'xlink:href', 'javascript:alert(1)\n;'))
+        .to.be.false;
     });
 
     it('should support <section> elements (from <amp-accordion>)', () => {

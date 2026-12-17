@@ -1,13 +1,13 @@
 import {createUseStyles} from 'react-jss';
 
 // TODO(alanorozco): Share these across components.
-export const fillStretch = {
+const fillStretch = {
   'position': 'relative',
   'width': '100%',
   'height': '100%',
 };
 
-export const fillContentOverlay = {
+const fillContentOverlay = {
   'position': 'absolute',
   'left': 0,
   'right': 0,

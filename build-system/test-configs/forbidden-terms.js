@@ -428,6 +428,7 @@ const forbiddenTermsGlobal = {
     message: requiresReviewPrivacy,
     allowlist: [
       'build-system/externs/amp.extern.js',
+      'extensions/amp-analytics/0.1/config.js',
       'extensions/amp-subscriptions-google/0.1/amp-subscriptions-google.js',
       'extensions/amp-video/0.1/video-cache.js',
       'extensions/amp-story/1.0/amp-story.js',
@@ -793,6 +794,8 @@ const forbiddenTermsSrcInclusive = {
   '\\.postMessage\\(': {
     message: bannedTermsHelpString,
     allowlist: [
+      'build-system/tasks/css/init-sync.js',
+      'build-system/tasks/css/jsify-css-sync.js',
       'extensions/amp-install-serviceworker/0.1/amp-install-serviceworker.js',
     ],
   },

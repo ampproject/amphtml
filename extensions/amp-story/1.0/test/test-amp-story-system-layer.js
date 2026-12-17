@@ -4,8 +4,8 @@ import {LocalizationService} from '#service/localization';
 import {waitFor} from '#testing/helpers/service';
 
 import {registerServiceBuilder} from '../../../../src/service-helpers';
-import LocalizedStringsEn from '../_locales/en.json' assert {type: 'json'}; // lgtm[js/syntax-error]
-import LocalizedStringsEs from '../_locales/es.json' assert {type: 'json'}; // lgtm[js/syntax-error]
+import LocalizedStringsEn from '../_locales/en.json' with {type: 'json'}; // lgtm[js/syntax-error]
+import LocalizedStringsEs from '../_locales/es.json' with {type: 'json'}; // lgtm[js/syntax-error]
 import {getLocalizationService} from '../amp-story-localization-service';
 import {
   Action,

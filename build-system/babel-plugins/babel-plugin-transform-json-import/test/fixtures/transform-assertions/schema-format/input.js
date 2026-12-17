@@ -1,4 +1,4 @@
-import validateFormat from './format.schema.json' assert {type: 'json-schema'};
+import validateFormat from './format.schema.json' with {type: 'json-schema'};
 
 console./*OK*/ log(validateFormat('invalid'));
 console./*OK*/ log(validateFormat('https://example.com'));
