@@ -3,13 +3,15 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
-    "downlevelIteration": true,
     "target": "esnext",
-    "moduleResolution": "node",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": false,
     "strictNullChecks": true,
     "noImplicitAny": true,
     "isolatedModules": true,
     "lib": ["dom", "esnext", "es6"],
+    "types": ["trusted-types"],
     "jsx": "preserve",
 
     "paths": {

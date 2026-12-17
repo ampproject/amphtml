@@ -6,6 +6,7 @@
       "esnext"
     ],
     "outDir": "dist",
+    "rootDir": "..",
     "sourceMap": true,
     "moduleResolution": "nodenext",
     "target": "ES2020",
@@ -16,6 +17,7 @@
     "resolveJsonModule": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
+    "strict": false,
     "strictNullChecks": true,
     "noImplicitThis": true,
     "alwaysStrict": true,
