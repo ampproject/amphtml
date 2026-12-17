@@ -7,6 +7,11 @@ const {
   receiveMessageOnPort,
 } = require('worker_threads');
 
+const WORKER_TIMEOUT_MS = 30000;
+
+/** @typedef {{message: {result?: object, error?: *}}} */
+let MessageDef;
+
 /** @type {?Worker} */
 let worker = null;
 
@@ -24,19 +29,46 @@ let worker = null;
  */
 function transformCssSync(cssStr, _opt_cssnano, opt_filename) {
   if (!worker) {
-    worker = new Worker(path.join(__dirname, 'init-sync.js'), {execArgv: []});
-    worker.unref();
+    const currentWorker = new Worker(path.join(__dirname, 'init-sync.js'), {
+      execArgv: [],
+    });
+
+    const resetWorker = () => {
+      if (worker === currentWorker) {
+        worker = null;
+      }
+    };
+
+    currentWorker
+      // Drop inactive worker so subsequent calls spawn a new one, and prevent
+      // async worker errors (e.g. detached cache rejections) from crashing the
+      // caller.
+      .once('error', resetWorker)
+      .once('exit', resetWorker)
+      // Don't keep the event loop alive on process exit.
+      .unref();
+
+    worker = currentWorker;
   }
+
   const signal = new Int32Array(new SharedArrayBuffer(4));
   const {port1, port2} = new MessageChannel();
-  worker./*OK*/ postMessage({signal, port: port1, cssStr, opt_filename}, [
-    port1,
-  ]);
-  Atomics.wait(signal, 0, 0);
-  const {message} = /** @type {{message: {result?: object, error?: *}}} */ (
-    receiveMessageOnPort(port2)
-  );
+  worker.postMessage({signal, port: port1, cssStr, opt_filename}, [port1]);
+
+  // Bound the wait so an unrecoverable worker crash before messaging can't hang
+  // forever.
+  if (Atomics.wait(signal, 0, 0, WORKER_TIMEOUT_MS) === 'timed-out') {
+    port2.close();
+    worker.terminate();
+    worker = null;
+    throw new Error(
+      `Timed out after ${WORKER_TIMEOUT_MS}ms waiting for CSS transform worker`
+    );
+  }
+
+  const {message} = /** @type {MessageDef} */ (receiveMessageOnPort(port2));
   port2.close();
+
   if (message.error) {
     throw message.error;
   }
