@@ -171,7 +171,7 @@
     "sinon": "18.0.1",
     "sinon-chai": "3.7.0",
     "stream-browserify": "3.0.0",
-    "tar": "7.5.24",
+    "tar": "8.0.2",
     "tempy": "1.0.1",
     "terser": "5.51.4",
     "traverse": "0.6.14",
