@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "description": "amp storybook task",
   "devDependencies": {
-    "@babel/core": "8.1.5",
+    "@babel/core": "8.1.8",
     "@babel/preset-react": "8.1.5",
-    "@storybook/addon-a11y": "11.0.4",
+    "@storybook/addon-a11y": "11.0.7",
     "babel-loader": "10.1.1",
-    "storybook": "11.0.4",
+    "storybook": "11.0.7",
     "webpack": "5.113.0"
   }
 }
