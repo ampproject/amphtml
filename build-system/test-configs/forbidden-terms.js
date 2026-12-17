@@ -794,6 +794,8 @@ const forbiddenTermsSrcInclusive = {
   '\\.postMessage\\(': {
     message: bannedTermsHelpString,
     allowlist: [
+      'build-system/tasks/css/init-sync.js',
+      'build-system/tasks/css/jsify-css-sync.js',
       'extensions/amp-install-serviceworker/0.1/amp-install-serviceworker.js',
     ],
   },

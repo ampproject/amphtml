@@ -91,7 +91,6 @@ module.exports = ({config}) => {
             [
               '@babel/preset-env',
               {
-                bugfixes: true,
                 targets: {'browsers': ['Last 2 versions']},
               },
             ],

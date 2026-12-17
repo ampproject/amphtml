@@ -2,9 +2,9 @@
  * Renames all of AMP's class properties to have a unique suffix, `AMP_PRIVATE_`.
  * This acts as an indicator for terser to mangle the names even when combined with 3p files.
  *
- * @param {babel} babel
- * @interface {babel.PluginPass}
- * @return {babel.PluginObj}
+ * @param {import('@babel/core')} babel
+ * @interface {import('@babel/core').PluginPass}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel) {
   const {types: t} = babel;

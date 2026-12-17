@@ -64,7 +64,7 @@ function getEsbuildBabelPlugin(
     const promise = babel
       .transformAsync(contents, babelOptions)
       .then((result) => {
-        const {code, map} = /** @type {!babel.BabelFileResult} */ (result);
+        const {code, map} = /** @type {!babel.FileResult} */ (result);
         return {filename, code: code || '', map};
       });
 
@@ -93,7 +93,7 @@ function getEsbuildBabelPlugin(
         async (file) => {
           const filename = file.path;
           const babelOptions = /** @type {*} */ (
-            babel.loadOptions({caller: {name: callerName}, filename}) || {}
+            babel.loadOptionsSync({caller: {name: callerName}, filename}) || {}
           );
           babelOptions.sourceMaps = true;
           if (plugins) {

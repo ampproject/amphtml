@@ -26,24 +26,26 @@ function getTestConfig() {
   const reactJsxPlugin = [
     '@babel/plugin-transform-react-jsx',
     {
+      runtime: 'classic',
       pragma: 'Preact.createElement',
       pragmaFrag: 'Preact.Fragment',
-      useSpread: true,
     },
   ];
   const presetEnv = [
     '@babel/preset-env',
     {
-      bugfixes: true,
       modules: 'commonjs',
-      loose: true,
       targets: {'browsers': ['Last 2 versions']},
       shippedProposals: true,
     },
   ];
   const presetTypescript = [
     '@babel/preset-typescript',
-    {jsxPragma: 'Preact', jsxPragmaFrag: 'Preact.Fragment'},
+    {
+      jsxPragma: 'Preact',
+      jsxPragmaFrag: 'Preact.Fragment',
+      onlyRemoveTypeImports: false,
+    },
   ];
   const replacePlugin = getReplacePlugin();
   const replaceGlobalsPlugin = getReplaceGlobalsPlugin();
@@ -70,7 +72,9 @@ function getTestConfig() {
     presets: testPresets,
     sourceMaps: 'inline',
     assumptions: {
+      constantReexports: true,
       constantSuper: true,
+      enumerableModuleMeta: true,
       noClassCalls: true,
       setClassMethods: true,
       setPublicClassFields: true,

@@ -7,7 +7,7 @@ const pureFnImportSourceRe = new RegExp(
  * Deeply adds #__PURE__ comments to an expression passed to a function named
  * `pure()`.
  * @param {import('@babel/core')} babel
- * @return {import('@babel/core').PluginObj}
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel) {
   const {types: t} = babel;
@@ -39,7 +39,7 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {import('@babel/core').NodePath<import('@babel/types').CallExpression>} path
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.CallExpression>} path
    * @return {boolean}
    */
   function isPureFnCallExpression(path) {
@@ -54,7 +54,7 @@ module.exports = function (babel) {
     path.addComment('leading', ' #__PURE__ ');
   }
 
-  /** @param {import('@babel/core').NodePath<import('@babel/types').CallExpression>} path */
+  /** @param {import('@babel/core').NodePath<import('@babel/core').types.CallExpression>} path */
   function replaceWithFirstArgument(path) {
     path.replaceWith(path.node.arguments[0]);
   }

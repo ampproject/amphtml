@@ -28,7 +28,7 @@ function getEslintConfig() {
 function enableSyntax() {
   return {
     manipulateOptions(_opts, parserOpts) {
-      parserOpts.plugins.push('jsx', 'importAssertions', 'importAttributes');
+      parserOpts.plugins.push('jsx', 'importAttributes');
     },
   };
 }

@@ -73,8 +73,8 @@ module.exports = function (babel) {
   let hasBaseModule = false;
 
   /**
-   * @param {babel.NodePath<babel.types.ObjectProperty>} path
-   * @return {?babel.Node}
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.ObjectProperty>} path
+   * @return {?import('@babel/core').types.Node}
    */
   function transformProp(path) {
     // @ts-ignore
@@ -105,8 +105,8 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {(babel.Node|null)[]} props
-   * @return {?babel.Node}
+   * @param {(import('@babel/core').types.Node|null)[]} props
+   * @return {?import('@babel/core').types.Node}
    */
   function mergeBinaryConcat(props) {
     let expr = null;
@@ -123,7 +123,7 @@ module.exports = function (babel) {
     return expr;
   }
 
-  /** @param {babel.NodePath} path */
+  /** @param {import('@babel/core').NodePath} path */
   function replaceExpression(path) {
     if (path.isLogicalExpression()) {
       if (
@@ -143,12 +143,20 @@ module.exports = function (babel) {
     if (!path.isObjectExpression()) {
       return;
     }
-    path = /** @type {babel.NodePath<babel.types.ObjectExpression>} */ (path);
+    path =
+      /** @type {import('@babel/core').NodePath<import('@babel/core').types.ObjectExpression>} */ (
+        path
+      );
     // @ts-ignore - expects NodePath|NodePath[] but it's always NodePath[]
     const props = path.get('properties').map((prop) => {
       if (prop.isSpreadElement()) {
         throw prop.buildCodeFrameError(
           'You should not use spread properties in style object expressions.'
+        );
+      }
+      if (!prop.isObjectProperty()) {
+        throw prop.buildCodeFrameError(
+          'You should not use methods in style object expressions.'
         );
       }
       if (prop.node.computed) {

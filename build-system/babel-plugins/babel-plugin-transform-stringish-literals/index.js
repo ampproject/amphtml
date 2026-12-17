@@ -1,9 +1,9 @@
 const ESCAPE_REGEX = /\${|\\|`/g;
 
 /**
- * @interface {babel.PluginPass}
- * @param {babel} babel
- * @return {babel.PluginObj}
+ * @interface {import('@babel/core').PluginPass}
+ * @param {import('@babel/core')} babel
+ * @return {import('@babel/core').PluginObject}
  */
 module.exports = function (babel) {
   const {types: t} = babel;
@@ -11,7 +11,7 @@ module.exports = function (babel) {
   const escapeValue = (value) => String(value).replace(ESCAPE_REGEX, '\\$&');
 
   /**
-   * @param {babel.types.TemplateElement[]} clonedQuasis
+   * @param {import('@babel/core').types.TemplateElement[]} clonedQuasis
    * @param {number} index
    * @return {number}
    */
@@ -26,8 +26,8 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath<babel.types.TemplateLiteral>} leftPath
-   * @param {babel.NodePath<babel.types.TemplateLiteral>} rightPath
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.TemplateLiteral>} leftPath
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.TemplateLiteral>} rightPath
    */
   function joinTemplateLiterals(leftPath, rightPath) {
     const {node: leftNode} = leftPath;
@@ -50,11 +50,15 @@ module.exports = function (babel) {
   }
 
   /**
-   * @param {babel.NodePath<babel.types.Expression>} path
+   * @param {import('@babel/core').NodePath<import('@babel/core').types.Expression>} path
    */
   function joinMaybeTemplateLiteral(path) {
-    const left = /** @type {babel.NodePath} */ (path.get('left'));
-    const right = /** @type {babel.NodePath} */ (path.get('right'));
+    const left = /** @type {import('@babel/core').NodePath} */ (
+      path.get('left')
+    );
+    const right = /** @type {import('@babel/core').NodePath} */ (
+      path.get('right')
+    );
     if (left.isTemplateLiteral()) {
       if (right.isTemplateLiteral()) {
         // When both sides are template literals, bypass `babel.evaluate` since it cannot handle this condition.
@@ -101,7 +105,7 @@ module.exports = function (babel) {
       },
 
       /**
-       * @param {babel.NodePath<babel.types.TemplateLiteral>} path
+       * @param {import('@babel/core').NodePath<import('@babel/core').types.TemplateLiteral>} path
        */
       TemplateLiteral(path) {
         // Convert any items inside a template literal that are static literals.
