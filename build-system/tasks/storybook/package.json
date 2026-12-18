@@ -8,6 +8,6 @@
     "@storybook/addon-a11y": "11.0.7",
     "babel-loader": "10.1.1",
     "storybook": "11.0.7",
-    "webpack": "5.113.0"
+    "webpack": "5.114.0"
   }
 }
