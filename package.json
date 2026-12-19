@@ -108,7 +108,7 @@
     "eslint-plugin-chai-expect": "4.1.1",
     "eslint-plugin-eslint-plugin": "7.6.2",
     "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-jsdoc": "65.8.6",
+    "eslint-plugin-jsdoc": "65.8.7",
     "eslint-plugin-module-resolver": "1.5.0",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react": "7.37.5",
