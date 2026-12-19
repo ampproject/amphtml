@@ -2,7 +2,7 @@ import * as mode from '../../../../src/mode';
 import {WebPushConfigAttributes} from '../amp-web-push-config';
 import {AmpWebPushHelperFrame} from '../amp-web-push-helper-frame';
 import {WebPushWidgetVisibilities} from '../amp-web-push-widget';
-import {NotificationPermission} from '../vars';
+import {NotificationPermission, StorageKeys} from '../vars';
 import {WebPushService} from '../web-push-service';
 import {WindowMessenger} from '../window-messenger';
 
@@ -783,3 +783,46 @@ describes.realWin(
     });
   }
 );
+
+describes.sandboxed('web-push helper frame storage access', {}, (env) => {
+  let helperFrame;
+  let localStorage;
+
+  beforeEach(() => {
+    localStorage = {getItem: env.sandbox.stub().returns('granted')};
+    helperFrame = new AmpWebPushHelperFrame({
+      debug: false,
+      windowContext: {localStorage},
+    });
+  });
+
+  it('should read the notification permission entry', () => {
+    const replyToFrame = env.sandbox.spy();
+    helperFrame.onAmpPageMessageReceivedStorageGet_(
+      {key: StorageKeys.NOTIFICATION_PERMISSION},
+      replyToFrame
+    );
+    expect(localStorage.getItem).to.be.calledWith(
+      StorageKeys.NOTIFICATION_PERMISSION
+    );
+    expect(replyToFrame).to.be.calledWith({
+      success: true,
+      error: undefined,
+      result: 'granted',
+    });
+  });
+
+  it('should not read an entry that is not an amp-web-push entry', () => {
+    const replyToFrame = env.sandbox.spy();
+    helperFrame.onAmpPageMessageReceivedStorageGet_(
+      {key: 'session-token'},
+      replyToFrame
+    );
+    expect(localStorage.getItem).to.not.be.called;
+    expect(replyToFrame).to.be.calledWith({
+      success: true,
+      error: undefined,
+      result: null,
+    });
+  });
+});
