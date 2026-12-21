@@ -2,6 +2,7 @@ import '../amp-brid-player';
 import {Services} from '#service';
 
 import {listenOncePromise} from '#utils/event-helper';
+import {user} from '#utils/log';
 
 import {VideoEvents_Enum} from '../../../../src/video-interface';
 
@@ -36,14 +37,15 @@ describes.realWin(
         bc.setAttribute('layout', 'responsive');
       }
 
-      // create config element if provided
-      if (config) {
+      // create config element(s) if provided
+      const configs = config ? [].concat(config) : [];
+      for (const c of configs) {
         const configElement = doc.createElement('script');
         configElement.setAttribute('type', 'application/json');
-        if (typeof config == 'string') {
-          configElement.textContent = config;
+        if (typeof c == 'string') {
+          configElement.textContent = c;
         } else {
-          configElement.textContent = JSON.stringify(config);
+          configElement.textContent = JSON.stringify(c);
         }
         bc.appendChild(configElement);
       }
@@ -202,8 +204,84 @@ describes.realWin(
         expect(iframe).to.not.be.null;
         expect(iframe.tagName).to.equal('IFRAME');
         expect(iframe.src).to.equal(
-          'https://services.brid.tv/services/iframe/video/13663/264/4144/0/1/?amp=1&cust_config={%22debug%22:1}'
+          'https://services.brid.tv/services/iframe/video/13663/264/4144/0/1/?amp=1&cust_config=%7B%22debug%22%3A1%7D'
         );
+      });
+    });
+
+    it('config is passed for alias', () => {
+      return getBridPlayer(
+        {
+          'data-partner': '264',
+          'data-player': '4144',
+          'data-video': '13663',
+        },
+        null,
+        {
+          'debug': 1,
+        },
+        true
+      ).then((bc) => {
+        const iframe = bc.querySelector('iframe');
+        expect(iframe.src).to.equal(
+          'https://services.brid.tv/services/iframe/video/13663/264/4144/0/1/?amp=1&cust_config=%7B%22debug%22%3A1%7D'
+        );
+      });
+    });
+
+    it('URL-encodes reserved characters in the config', () => {
+      const config = {'title': 'a&b=c#d+e%f'};
+      return getBridPlayer(
+        {
+          'data-partner': '264',
+          'data-player': '4144',
+          'data-video': '13663',
+        },
+        null,
+        config
+      ).then((bc) => {
+        const url = new URL(bc.querySelector('iframe').src);
+        expect(url.hash).to.equal('');
+        expect(Array.from(url.searchParams.keys())).to.deep.equal([
+          'amp',
+          'cust_config',
+        ]);
+        expect(url.searchParams.get('cust_config')).to.equal(
+          JSON.stringify(config)
+        );
+      });
+    });
+
+    it('ignores the config and warns with multiple <script> children', () => {
+      const warn = env.sandbox.stub(user(doc.body), 'warn');
+      return getBridPlayer(
+        {
+          'data-partner': '264',
+          'data-player': '4144',
+          'data-video': '13663',
+        },
+        null,
+        [{'debug': 1}, {'debug': 2}]
+      ).then((bc) => {
+        expect(bc.querySelector('iframe').src).to.equal(
+          'https://services.brid.tv/services/iframe/video/13663/264/4144/0/1/?amp=1'
+        );
+        expect(warn).to.have.been.calledOnceWith(
+          'amp-brid-player',
+          'Ignoring the <script> config:',
+          'Found 2 <script> children. Expected 1.'
+        );
+      });
+    });
+
+    it('does not warn without a <script> child', () => {
+      const warn = env.sandbox.stub(user(doc.body), 'warn');
+      return getBridPlayer({
+        'data-partner': '264',
+        'data-player': '4144',
+        'data-video': '13663',
+      }).then(() => {
+        expect(warn).to.not.have.been.called;
       });
     });
 
