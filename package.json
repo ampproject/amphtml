@@ -124,7 +124,7 @@
     "fs-extra": "11.4.1",
     "globals": "17.15.0",
     "gulp-connect": "5.7.0",
-    "html-minifier": "4.0.0",
+    "html-minifier": "5.6.1",
     "ignore": "7.0.17",
     "istanbul-middleware": "0.2.2",
     "jest-progress-bar-reporter": "1.0.25",
